@@ -15,7 +15,6 @@ JelajahJogja adalah aplikasi web statis berbasis peta untuk menjelajahi 16 desa 
 ## Struktur Berkas
 
 ```
-JelajahJogja/
 ├── index.html
 ├── script.js
 ├── chatbot.js
@@ -31,14 +30,11 @@ JelajahJogja/
     └── seed.sql
 ```
 
-> Catatan: pada repositori ini berkas aplikasi berada di dalam folder `JelajahJogja/`. Jalankan perintah server dari folder tersebut.
-
 ## Menjalankan Secara Lokal
 
 Geolocation hanya berfungsi pada konteks aman. Membuka `index.html` langsung lewat `file://` **tidak mendukung** Geolocation dan juga dapat memblokir pemuatan `data/destinations.json`. Gunakan server lokal:
 
 ```bash
-cd JelajahJogja
 python -m http.server 8000
 ```
 
