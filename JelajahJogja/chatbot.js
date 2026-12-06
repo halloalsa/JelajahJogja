@@ -81,9 +81,9 @@
    * @returns {{ text: string, cards?: Array, chips?: string[] }}
    */
   function generateResponse(rawInput) {
-    const input     = normalize(rawInput);
-    const dests     = getDestinations();
-    const wisata    = dests.filter((d) => d.category === 'Wisata Alternatif');
+    const input = normalize(rawInput);
+    const dests = getDestinations();
+    const wisata = dests.filter((d) => d.category === 'Wisata Alternatif');
     const kerajinan = dests.filter((d) => d.category === 'Sentra Kerajinan Edukatif');
 
     // ── Data belum tersedia ──
@@ -138,15 +138,15 @@
 
     // ── Filter berdasarkan wilayah/kabupaten ──
     const regionMap = {
-      bantul:      'Kabupaten Bantul',
-      sleman:      'Kabupaten Sleman',
+      bantul: 'Kabupaten Bantul',
+      sleman: 'Kabupaten Sleman',
       gunungkidul: 'Kabupaten Gunungkidul',
       'gunung kidul': 'Kabupaten Gunungkidul',
       'kulon progo': 'Kabupaten Kulon Progo',
-      kulonprogo:  'Kabupaten Kulon Progo',
-      yogyakarta:  'Kota Yogyakarta',
-      jogja:       'Kota Yogyakarta',
-      kotagede:    'Kota Yogyakarta',
+      kulonprogo: 'Kabupaten Kulon Progo',
+      yogyakarta: 'Kota Yogyakarta',
+      jogja: 'Kota Yogyakarta',
+      kotagede: 'Kota Yogyakarta',
     };
 
     for (const [keyword, regionName] of Object.entries(regionMap)) {
@@ -317,7 +317,7 @@
       }
       if (cards.length > 5) {
         const more = document.createElement('div');
-        more.style.cssText = 'font-size:0.75rem;color:#6B7280;padding:4px 2px;';
+        more.className = 'chatbot-more-note';
         more.textContent = `+${cards.length - 5} destinasi lainnya tersedia di daftar sidebar.`;
         messagesEl.appendChild(more);
       }
@@ -447,11 +447,11 @@
      ────────────────────────────────────────────── */
 
   function init() {
-    fab         = document.getElementById('chatbotFab');
-    chatWindow  = document.getElementById('chatbotWindow');
-    messagesEl  = document.getElementById('chatbotMessages');
-    inputEl     = document.getElementById('chatbotInput');
-    sendBtn     = document.getElementById('chatbotSend');
+    fab = document.getElementById('chatbotFab');
+    chatWindow = document.getElementById('chatbotWindow');
+    messagesEl = document.getElementById('chatbotMessages');
+    inputEl = document.getElementById('chatbotInput');
+    sendBtn = document.getElementById('chatbotSend');
 
     if (!fab || !chatWindow) return; // elemen belum ada di DOM
 
@@ -483,13 +483,13 @@
     // Pesan sambutan — tunggu data destinasi dimuat (maks 5 detik, polling tiap 300ms)
     // Diperlukan karena chatbot.js dan script.js sama-sama defer;
     // loadData() bersifat async sehingga STATE.allDestinations bisa belum terisi.
-    const MAX_WAIT_MS   = 5000;
-    const POLL_MS       = 300;
-    let   elapsed       = 0;
+    const MAX_WAIT_MS = 5000;
+    const POLL_MS = 300;
+    let elapsed = 0;
 
     const waitForData = setInterval(() => {
       elapsed += POLL_MS;
-      const dests    = getDestinations();
+      const dests = getDestinations();
       const dataReady = dests.length > 0 || elapsed >= MAX_WAIT_MS;
 
       if (dataReady) {

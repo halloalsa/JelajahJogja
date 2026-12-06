@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JelajahJogja — Peta Wisata Alternatif & Sentra Kerajinan Edukatif DIY</title>
-  <meta name="description" content="Sistem Informasi Geografis berbasis web untuk memetakan potensi wisata alternatif dan sentra kerajinan edukatif di Desa Wisata Yogyakarta." />
+  <meta name="description"
+    content="Sistem Informasi Geografis berbasis web untuk memetakan potensi wisata alternatif dan sentra kerajinan edukatif di Desa Wisata Yogyakarta." />
 
-  <!-- Google Fonts: Poppins -->
+  <!-- Google Fonts: Plus Jakarta Sans (judul) + Inter (isi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
 
   <!-- Leaflet.js CSS (jsDelivr — lebih stabil dari unpkg untuk lokal) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
@@ -20,122 +24,261 @@
   <!-- Chatbot CSS -->
   <link rel="stylesheet" href="chatbot.css" />
 </head>
+
 <body>
 
   <!-- ===== NAVBAR ===== -->
-  <header class="navbar" role="banner">
-    <div class="navbar__brand">
+  <header class="navbar" id="siteNavbar" role="banner">
+    <a class="navbar__brand" href="#beranda" aria-label="JelajahJogja — kembali ke beranda">
       <div class="navbar__logo" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="14" cy="14" r="14" fill="#1A56DB"/>
-          <path d="M14 6C10.134 6 7 9.134 7 13c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7z" fill="white"/>
-          <circle cx="14" cy="13" r="2.5" fill="#1A56DB"/>
+          <circle cx="14" cy="14" r="14" fill="#E7F8F1" />
+          <path d="M14 6C10.134 6 7 9.134 7 13c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7z" fill="#0B7A5C" />
+          <circle cx="14" cy="13" r="2.5" fill="#FACC15" />
         </svg>
       </div>
       <div class="navbar__title">
         <span class="navbar__title-main">JelajahJogja</span>
         <span class="navbar__title-sub">Peta Wisata Alternatif & Kerajinan Edukatif DIY</span>
       </div>
-    </div>
+    </a>
+
+    <nav class="navbar__nav" id="primaryNav" aria-label="Navigasi utama">
+      <a class="navbar__link" href="#beranda">Beranda</a>
+      <a class="navbar__link" href="#pilihan">Destinasi</a>
+      <a class="navbar__link" href="#peta">Peta</a>
+      <button class="navbar__link" id="navRecommendation" type="button" hidden>Rekomendasi</button>
+      <button class="navbar__link navbar__link--panel" id="navSidebarTrigger" type="button">Daftar &amp; Filter</button>
+    </nav>
 
     <div class="navbar__search">
       <div class="search-box">
-        <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
         </svg>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-box__input"
-          placeholder="Cari destinasi wisata..."
-          autocomplete="off"
-          aria-label="Cari destinasi wisata"
-        />
+        <input type="search" id="searchInput" class="search-box__input" placeholder="Cari destinasi wisata..."
+          autocomplete="off" aria-label="Cari destinasi wisata" />
         <button class="search-box__clear" id="searchClear" aria-label="Hapus pencarian" hidden>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
       </div>
     </div>
 
-    <button class="navbar__menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+    <div class="navbar__actions">
+      <button class="navbar__fav" id="navFavBtn" type="button" aria-pressed="false"
+        aria-label="Tampilkan destinasi favorit">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="navbar__fav-label">Favorit</span>
+        <span class="navbar__fav-count" id="favCount" data-fav-count hidden>0</span>
+      </button>
+    </div>
+
+    <button class="navbar__menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false"
+      aria-controls="primaryNav">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <!-- ===== MAIN LAYOUT ===== -->
-  <main class="app-layout" role="main">
+  <main id="mainContent">
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="sidebar" id="sidebar" role="complementary" aria-label="Panel informasi dan filter">
-
-      <!-- Sidebar Header -->
-      <div class="sidebar__header">
-        <p class="sidebar__header-title">JelajahJogja</p>
-        <p class="sidebar__header-sub">16 destinasi wisata & kerajinan DIY</p>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="beranda" aria-labelledby="heroTitle">
+      <div class="hero__backdrop" id="heroBackdrop" aria-hidden="true">
+        <div class="hero__layer is-active"><img class="hero__photo" alt="" /></div>
+        <div class="hero__layer"><img class="hero__photo" alt="" loading="lazy" /></div>
       </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
 
-      <!-- Filter Panel -->
-      <section class="sidebar__section" aria-labelledby="filter-heading">
-        <h2 class="sidebar__heading" id="filter-heading">Filter Destinasi</h2>
+      <div class="hero__progress" id="heroIndicator" aria-hidden="true"></div>
 
-        <div class="filter-group">
-          <label class="filter-group__label" for="filterCategory">Kategori</label>
-          <select id="filterCategory" class="filter-select" aria-label="Filter berdasarkan kategori">
-            <option value="">Semua Kategori</option>
-            <option value="Wisata Alternatif">Wisata Alternatif</option>
-            <option value="Sentra Kerajinan Edukatif">Sentra Kerajinan Edukatif</option>
-          </select>
-        </div>
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Wisata Alternatif &amp; Sentra Kerajinan Edukatif</p>
+          <h1 class="hero__title" id="heroTitle">JELAJAH<br>JOGJA</h1>
+          <p class="hero__desc">
+            Jelajahi desa wisata, wisata alternatif, dan sentra kerajinan edukatif di
+            Daerah Istimewa Yogyakarta. Temukan pengalaman autentik, dari alam
+            perbukitan hingga warisan kerajinan tangan.
+          </p>
 
-        <div class="filter-group">
-          <label class="filter-group__label" for="filterRegion">Wilayah</label>
-          <select id="filterRegion" class="filter-select" aria-label="Filter berdasarkan wilayah">
-            <option value="">Semua Wilayah</option>
-          </select>
-        </div>
+          <div class="hero__actions">
+            <button class="btn btn--hero-primary" id="heroExplore" type="button">
+              Mulai Jelajah
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </button>
+            <button class="btn btn--hero-outline" id="heroRecommend" type="button" hidden>Cari Rekomendasi</button>
+          </div>
 
-        <button class="btn btn--outline btn--sm btn--full" id="resetFilter" aria-label="Reset semua filter">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          Reset Filter
-        </button>
-      </section>
-
-      <!-- Destination List -->
-      <section class="sidebar__section sidebar__section--list" aria-labelledby="list-heading">
-        <div class="list-header">
-          <h2 class="sidebar__heading" id="list-heading">Daftar Destinasi</h2>
-          <span class="list-count" id="listCount" aria-live="polite">0 destinasi</span>
-        </div>
-        <div class="destination-list" id="destinationList" role="list" aria-label="Daftar destinasi wisata">
-          <!-- Cards rendered by JS -->
-          <div class="list-loading" id="listLoading" aria-live="polite">
-            <div class="spinner" aria-hidden="true"></div>
-            <p>Memuat data destinasi...</p>
+          <div class="hero__active" aria-live="polite">
+            <p class="hero__active-region" id="heroActiveRegion"></p>
+            <h2 class="hero__active-name" id="heroActiveName"></h2>
+            <p class="hero__active-tagline" id="heroActiveTagline"></p>
+            <button class="hero__view-map" id="heroViewMap" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Lihat di Peta
+            </button>
           </div>
         </div>
-      </section>
 
-    </aside>
-
-    <!-- ===== MAP PANEL ===== -->
-    <div class="map-panel">
-      <div id="map" role="application" aria-label="Peta interaktif destinasi wisata Yogyakarta"></div>
-
-      <!-- Map Legend -->
-      <div class="map-legend" role="complementary" aria-label="Legenda peta">
-        <p class="map-legend__title">Legenda</p>
-        <div class="map-legend__item">
-          <span class="map-legend__dot map-legend__dot--wisata" aria-hidden="true"></span>
-          <span>Wisata Alternatif</span>
-        </div>
-        <div class="map-legend__item">
-          <span class="map-legend__dot map-legend__dot--kerajinan" aria-hidden="true"></span>
-          <span>Sentra Kerajinan Edukatif</span>
+        <div class="hero__carousel" id="heroCarousel" role="region" aria-roledescription="carousel"
+          aria-label="Kartu destinasi pilihan" tabindex="0">
+          <div class="hero__viewport">
+            <div class="hero__track" id="heroTrack" role="list"></div>
+          </div>
+          <div class="hero__controls">
+            <button class="hero__arrow" id="heroPrev" type="button" aria-label="Destinasi sebelumnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <p class="hero__counter" aria-live="polite"><span id="heroCurrent">01</span> / <span
+                id="heroTotal">00</span></p>
+            <button class="hero__arrow" id="heroNext" type="button" aria-label="Destinasi berikutnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Map Attribution overlay handled by Leaflet -->
-    </div>
+    <!-- ===== DESTINASI PILIHAN ===== -->
+    <section class="selection" id="pilihan" aria-labelledby="selectionTitle">
+      <div class="selection__inner">
+        <header class="selection__head">
+          <p class="selection__eyebrow">Jelajahi Pilihan Terbaik</p>
+          <h2 class="selection__title" id="selectionTitle">Destinasi Pilihan</h2>
+          <p class="selection__sub">Temukan desa wisata, wisata alternatif, dan sentra kerajinan edukatif terbaik di
+            Yogyakarta.</p>
+        </header>
+
+        <div class="selection__chips" id="selectionChips" role="group" aria-label="Filter destinasi pilihan"></div>
+        <div class="selection__grid" id="selectionGrid" role="list" aria-label="Daftar destinasi pilihan"></div>
+
+        <div class="selection__actions">
+          <button class="btn btn--primary" id="selectionSeeAll" type="button">
+            Lihat Semua di Peta
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m13 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PETA ===== -->
+    <section class="map-section" id="peta" aria-label="Peta dan daftar destinasi">
+      <div class="app-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar" role="complementary" aria-label="Panel informasi dan filter">
+
+          <!-- Sidebar Header -->
+          <div class="sidebar__header">
+            <p class="sidebar__header-title">JelajahJogja</p>
+            <p class="sidebar__header-sub">16 destinasi wisata &amp; kerajinan DIY</p>
+          </div>
+
+          <!-- Filter Panel -->
+          <section class="sidebar__section" aria-labelledby="filter-heading">
+            <h2 class="sidebar__heading" id="filter-heading">Filter Destinasi</h2>
+
+            <div class="filter-group">
+              <label class="filter-group__label" for="filterCategory">Kategori</label>
+              <select id="filterCategory" class="filter-select" aria-label="Filter berdasarkan kategori">
+                <option value="">Semua Kategori</option>
+                <option value="Wisata Alternatif">Wisata Alternatif</option>
+                <option value="Sentra Kerajinan Edukatif">Sentra Kerajinan Edukatif</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-group__label" for="filterRegion">Wilayah</label>
+              <select id="filterRegion" class="filter-select" aria-label="Filter berdasarkan wilayah">
+                <option value="">Semua Wilayah</option>
+              </select>
+            </div>
+
+            <button class="btn btn--outline btn--sm btn--full" id="resetFilter" aria-label="Reset semua filter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Reset Filter
+            </button>
+
+            <button class="btn btn--outline btn--sm btn--full sidebar__favorite" id="favoriteFilter" type="button"
+              aria-pressed="false" data-favorite-filter>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              Favorit
+              <span class="fav-count-badge" data-fav-count hidden>0</span>
+            </button>
+          </section>
+
+          <!-- Destination List -->
+          <section class="sidebar__section sidebar__section--list" aria-labelledby="list-heading">
+            <div class="list-header">
+              <h2 class="sidebar__heading" id="list-heading">Daftar Destinasi</h2>
+              <span class="list-count" id="listCount" aria-live="polite">0 destinasi</span>
+            </div>
+            <div class="destination-list" id="destinationList" role="list" aria-label="Daftar destinasi wisata">
+              <!-- Cards rendered by JS -->
+              <div class="list-loading" id="listLoading" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Memuat data destinasi...</p>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+
+        <!-- ===== MAP PANEL ===== -->
+        <div class="map-panel">
+          <div id="map" role="application" aria-label="Peta interaktif destinasi wisata Yogyakarta"></div>
+
+          <!-- Map Legend -->
+          <div class="map-legend" role="complementary" aria-label="Legenda peta">
+            <p class="map-legend__title">Legenda</p>
+            <div class="map-legend__item">
+              <span class="map-legend__dot map-legend__dot--wisata" aria-hidden="true"></span>
+              <span>Wisata Alternatif</span>
+            </div>
+            <div class="map-legend__item">
+              <span class="map-legend__dot map-legend__dot--kerajinan" aria-hidden="true"></span>
+              <span>Sentra Kerajinan Edukatif</span>
+            </div>
+          </div>
+
+          <!-- Map Attribution overlay handled by Leaflet -->
+        </div>
+
+      </div>
+    </section>
 
   </main>
 
@@ -143,7 +286,10 @@
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalName" hidden>
     <div class="modal" role="document">
       <button class="modal__close" id="modalClose" aria-label="Tutup detail destinasi">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
       </button>
 
       <div class="modal__header">
@@ -154,7 +300,7 @@
 
       <div class="modal__body">
         <div class="modal__section">
-          <h3 class="modal__section-title">Alamat & Koordinat</h3>
+          <h3 class="modal__section-title">Alamat &amp; Koordinat</h3>
           <p class="modal__address" id="modalAddress"></p>
           <p class="modal__coords" id="modalCoords"></p>
         </div>
@@ -182,7 +328,11 @@
         <div class="modal__info-row" id="modalHoursRow">
           <div class="modal__info-item">
             <span class="modal__info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
             </span>
             <div>
               <p class="modal__info-label">Jam Operasional</p>
@@ -194,7 +344,11 @@
         <div class="modal__info-row" id="modalContactRow">
           <div class="modal__info-item">
             <span class="modal__info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.94 3.35 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12 19.79 19.79 0 0 1 1.94 3.35 2 2 0 0 1 3.9 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
             </span>
             <div>
               <p class="modal__info-label">Kontak</p>
@@ -212,7 +366,10 @@
 
       <div class="modal__footer">
         <button class="btn btn--primary btn--full" id="modalDirections">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
           Buka di Google Maps
         </button>
       </div>
@@ -231,23 +388,20 @@
   <!-- ===== CHATBOT WIDGET ===== -->
 
   <!-- FAB toggle button -->
-  <button
-    class="chatbot-fab"
-    id="chatbotFab"
-    aria-label="Buka asisten JelajahJogja"
-    aria-expanded="false"
-    aria-controls="chatbotWindow"
-  >
+  <button class="chatbot-fab" id="chatbotFab" aria-label="Buka asisten JelajahJogja" aria-expanded="false"
+    aria-controls="chatbotWindow">
     <!-- Ikon chat (tampil saat ditutup) -->
     <span class="icon-chat" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
     </span>
     <!-- Ikon X (tampil saat terbuka) -->
     <span class="icon-close" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-        <path d="M18 6 6 18M6 6l12 12"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12" />
       </svg>
     </span>
     <!-- Badge notifikasi awal -->
@@ -255,33 +409,23 @@
   </button>
 
   <!-- Jendela chat -->
-  <div
-    class="chatbot-window"
-    id="chatbotWindow"
-    role="dialog"
-    aria-modal="false"
-    aria-label="Asisten JelajahJogja"
-  >
+  <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-modal="false" aria-label="Asisten JelajahJogja">
     <!-- Header -->
     <div class="chatbot-header">
       <div class="chatbot-header__avatar" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
       </div>
       <div class="chatbot-header__info">
         <p class="chatbot-header__name">Asisten JelajahJogja</p>
         <p class="chatbot-header__status">Berbasis data destinasi lokal</p>
       </div>
-      <button
-        id="chatbotClose"
-        aria-label="Tutup asisten"
-        style="background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;padding:4px;display:flex;align-items:center;border-radius:6px;transition:color .15s"
-        onmouseover="this.style.color='#fff'"
-        onmouseout="this.style.color='rgba(255,255,255,.75)'"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12"/>
+      <button id="chatbotClose" class="chatbot-close" aria-label="Tutup asisten">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       </button>
     </div>
@@ -291,19 +435,13 @@
 
     <!-- Input area -->
     <div class="chatbot-input-area">
-      <textarea
-        class="chatbot-input"
-        id="chatbotInput"
-        placeholder="Tanyakan tentang wisata di Yogyakarta..."
-        rows="1"
-        aria-label="Ketik pesan"
-        autocomplete="off"
-        spellcheck="false"
-      ></textarea>
+      <textarea class="chatbot-input" id="chatbotInput" placeholder="Tanyakan tentang wisata di Yogyakarta..." rows="1"
+        aria-label="Ketik pesan" autocomplete="off" spellcheck="false"></textarea>
       <button class="chatbot-send" id="chatbotSend" aria-label="Kirim pesan" disabled>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m22 2-7 20-4-9-9-4 20-7z"/>
-          <path d="M22 2 11 13"/>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4 20-7z" />
+          <path d="M22 2 11 13" />
         </svg>
       </button>
     </div>
@@ -311,4 +449,5 @@
   <!-- ===== END CHATBOT WIDGET ===== -->
 
 </body>
+
 </html>

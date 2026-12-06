@@ -1,6 +1,9 @@
 [
   {
     "id": "desa-wisata-kasongan",
+    "image": "images/desa-wisata-kasongan.jpg",
+    "image_credit": null,
+    "tagline": "Sentra gerabah dan keramik hias yang dikenal hingga mancanegara.",
     "name": "Desa Wisata Kasongan",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Bantul",
@@ -8,9 +11,24 @@
     "latitude": -7.847209,
     "longitude": 110.340163,
     "description": "Kasongan merupakan sentra kerajinan gerabah dan keramik yang telah dikenal secara internasional. Desa ini menjadi pusat produksi keramik hias, patung, dan berbagai produk gerabah artistik yang dipasarkan ke berbagai negara. Pengunjung dapat menyaksikan proses pembuatan keramik secara langsung dan berpartisipasi dalam workshop.",
-    "crafts": ["Gerabah", "Keramik Hias", "Patung Tanah Liat", "Pot dan Vas Keramik"],
-    "educational_activities": ["Workshop membuat gerabah", "Demonstrasi teknik pembakaran tanah liat", "Tur sentra produksi", "Pengenalan sejarah kerajinan Kasongan"],
-    "facilities": ["Area parkir", "Toko kerajinan", "Galeri pamer", "Tempat workshop"],
+    "crafts": [
+      "Gerabah",
+      "Keramik Hias",
+      "Patung Tanah Liat",
+      "Pot dan Vas Keramik"
+    ],
+    "educational_activities": [
+      "Workshop membuat gerabah",
+      "Demonstrasi teknik pembakaran tanah liat",
+      "Tur sentra produksi",
+      "Pengenalan sejarah kerajinan Kasongan"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Toko kerajinan",
+      "Galeri pamer",
+      "Tempat workshop"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "Dinas Pariwisata Kabupaten Bantul; visitingjogja.com",
@@ -18,6 +36,9 @@
   },
   {
     "id": "desa-wisata-manding",
+    "image": "images/desa-wisata-manding.jpg",
+    "image_credit": null,
+    "tagline": "Sentra kerajinan kulit terbesar di Yogyakarta dengan banyak workshop.",
     "name": "Desa Wisata Manding",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Bantul",
@@ -25,9 +46,23 @@
     "latitude": -7.892480,
     "longitude": 110.329040,
     "description": "Manding dikenal sebagai sentra kerajinan kulit terbesar di Yogyakarta. Di sepanjang jalan desa ini berjejer toko dan workshop yang memproduksi dan menjual berbagai produk kulit berkualitas tinggi, mulai dari tas, dompet, sabuk, sepatu, hingga aksesoris lainnya.",
-    "crafts": ["Tas Kulit", "Dompet Kulit", "Sepatu Kulit", "Sabuk Kulit", "Aksesoris Kulit"],
-    "educational_activities": ["Demonstrasi proses penyamakan kulit", "Workshop pembuatan produk kulit", "Pengenalan teknik pewarnaan kulit"],
-    "facilities": ["Area parkir", "Showroom produk kulit", "Workshop terbuka untuk pengunjung"],
+    "crafts": [
+      "Tas Kulit",
+      "Dompet Kulit",
+      "Sepatu Kulit",
+      "Sabuk Kulit",
+      "Aksesoris Kulit"
+    ],
+    "educational_activities": [
+      "Demonstrasi proses penyamakan kulit",
+      "Workshop pembuatan produk kulit",
+      "Pengenalan teknik pewarnaan kulit"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Showroom produk kulit",
+      "Workshop terbuka untuk pengunjung"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Sabtu)",
     "contact": null,
     "source": "visitingjogja.com; Dinas Pariwisata Kabupaten Bantul",
@@ -35,6 +70,9 @@
   },
   {
     "id": "desa-wisata-krebet",
+    "image": "images/desa-wisata-krebet.jpg",
+    "image_credit": null,
+    "tagline": "Sentra batik kayu dengan motif Jawa pada topeng, wayang, dan perabot.",
     "name": "Desa Wisata Krebet",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Bantul",
@@ -42,9 +80,25 @@
     "latitude": -7.879620,
     "longitude": 110.284020,
     "description": "Desa Krebet terkenal sebagai sentra kerajinan batik kayu. Pengrajin di sini mengembangkan teknik unik dengan mengaplikasikan motif batik Jawa tradisional pada media kayu, menghasilkan produk seperti topeng, wayang, perabot, dan cinderamata bernilai seni tinggi.",
-    "crafts": ["Batik Kayu", "Topeng Kayu", "Wayang Kulit", "Patung Kayu", "Perabot Batik Kayu"],
-    "educational_activities": ["Workshop membatik pada media kayu", "Pengenalan motif batik Jawa", "Proses pengecatan dan finishing kayu", "Tur sanggar pengrajin"],
-    "facilities": ["Galeri batik kayu", "Area workshop", "Toko cinderamata", "Area parkir"],
+    "crafts": [
+      "Batik Kayu",
+      "Topeng Kayu",
+      "Wayang Kulit",
+      "Patung Kayu",
+      "Perabot Batik Kayu"
+    ],
+    "educational_activities": [
+      "Workshop membatik pada media kayu",
+      "Pengenalan motif batik Jawa",
+      "Proses pengecatan dan finishing kayu",
+      "Tur sanggar pengrajin"
+    ],
+    "facilities": [
+      "Galeri batik kayu",
+      "Area workshop",
+      "Toko cinderamata",
+      "Area parkir"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; jogjacrafts.id",
@@ -52,6 +106,9 @@
   },
   {
     "id": "desa-wisata-tembi",
+    "image": "images/desa-wisata-tembi.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata budaya dengan museum rumah Jawa dan homestay autentik.",
     "name": "Desa Wisata Tembi",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Bantul",
@@ -59,9 +116,24 @@
     "latitude": -7.840350,
     "longitude": 110.365880,
     "description": "Tembi merupakan desa wisata budaya yang menawarkan pengalaman autentik kehidupan pedesaan Jawa. Terdapat museum Tembi Rumah Budaya yang menyimpan koleksi etnografi Jawa, serta program homestay, pertunjukan seni tradisional, dan kegiatan pertanian tradisional.",
-    "crafts": ["Kerajinan bambu", "Anyaman tradisional"],
-    "educational_activities": ["Kunjungan Museum Rumah Budaya Tembi", "Pertunjukan seni tari Jawa", "Membajak sawah dengan cara tradisional", "Belajar gamelan"],
-    "facilities": ["Museum Rumah Budaya", "Homestay", "Sanggar seni", "Area pertanian", "Restoran masakan Jawa", "Area parkir"],
+    "crafts": [
+      "Kerajinan bambu",
+      "Anyaman tradisional"
+    ],
+    "educational_activities": [
+      "Kunjungan Museum Rumah Budaya Tembi",
+      "Pertunjukan seni tari Jawa",
+      "Membajak sawah dengan cara tradisional",
+      "Belajar gamelan"
+    ],
+    "facilities": [
+      "Museum Rumah Budaya",
+      "Homestay",
+      "Sanggar seni",
+      "Area pertanian",
+      "Restoran masakan Jawa",
+      "Area parkir"
+    ],
     "operating_hours": "08.00–17.00 WIB (Selasa–Minggu, tutup Senin)",
     "contact": "(0274) 368000",
     "source": "tembi.net; visitingjogja.com",
@@ -69,6 +141,9 @@
   },
   {
     "id": "desa-wisata-kotagede",
+    "image": "images/desa-wisata-kotagede.jpg",
+    "image_credit": null,
+    "tagline": "Kawasan bersejarah dengan sentra kerajinan perak tertua di Yogyakarta.",
     "name": "Desa Wisata Kotagede",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kota Yogyakarta",
@@ -76,9 +151,25 @@
     "latitude": -7.832200,
     "longitude": 110.419800,
     "description": "Kotagede adalah kawasan bersejarah yang juga dikenal sebagai sentra kerajinan perak tertua dan terbesar di Yogyakarta. Di sini pengunjung dapat menemukan workshop pembuatan perhiasan perak, tur rumah joglo bersejarah, dan warisan budaya Kerajaan Mataram Islam.",
-    "crafts": ["Perhiasan Perak", "Aksesoris Perak", "Ukiran Perak", "Batik Motif Kotagede"],
-    "educational_activities": ["Workshop pembuatan perhiasan perak", "Tur rumah joglo bersejarah", "Pengenalan sejarah Kerajaan Mataram Islam", "Proses pembuatan filigri perak"],
-    "facilities": ["Galeri perak", "Workshop terbuka", "Toko cinderamata", "Makam Raja Mataram", "Restoran lokal"],
+    "crafts": [
+      "Perhiasan Perak",
+      "Aksesoris Perak",
+      "Ukiran Perak",
+      "Batik Motif Kotagede"
+    ],
+    "educational_activities": [
+      "Workshop pembuatan perhiasan perak",
+      "Tur rumah joglo bersejarah",
+      "Pengenalan sejarah Kerajaan Mataram Islam",
+      "Proses pembuatan filigri perak"
+    ],
+    "facilities": [
+      "Galeri perak",
+      "Workshop terbuka",
+      "Toko cinderamata",
+      "Makam Raja Mataram",
+      "Restoran lokal"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Sabtu)",
     "contact": null,
     "source": "visitingjogja.com; Dinas Pariwisata Kota Yogyakarta",
@@ -86,6 +177,9 @@
   },
   {
     "id": "desa-wisata-kalibiru",
+    "image": "images/desa-wisata-kalibiru.jpg",
+    "image_credit": null,
+    "tagline": "Wisata alam Perbukitan Menoreh dengan spot foto dan panorama waduk.",
     "name": "Desa Wisata Kalibiru",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Kulon Progo",
@@ -93,9 +187,22 @@
     "latitude": -7.793970,
     "longitude": 110.073400,
     "description": "Kalibiru adalah desa wisata alam yang terletak di Perbukitan Menoreh dengan ketinggian sekitar 450 mdpl. Terkenal dengan spot foto di atas pohon dengan latar belakang Waduk Sermo, pengunjung juga dapat menikmati jalur trekking, camping, dan panorama Pegunungan Menoreh.",
-    "crafts": ["Anyaman bambu lokal"],
-    "educational_activities": ["Trekking jalur Perbukitan Menoreh", "Edukasi ekosistem hutan", "Fotografi alam", "Camping"],
-    "facilities": ["Area parkir", "Gazebo panorama", "Spot foto", "Warung makan", "Toilet"],
+    "crafts": [
+      "Anyaman bambu lokal"
+    ],
+    "educational_activities": [
+      "Trekking jalur Perbukitan Menoreh",
+      "Edukasi ekosistem hutan",
+      "Fotografi alam",
+      "Camping"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Gazebo panorama",
+      "Spot foto",
+      "Warung makan",
+      "Toilet"
+    ],
     "operating_hours": "06.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Pokdarwis Kalibiru",
@@ -103,6 +210,9 @@
   },
   {
     "id": "desa-wisata-nglanggeran",
+    "image": "images/desa-wisata-nglanggeran.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata Gunung Api Purba dengan cokelat kakao dan trekking.",
     "name": "Desa Wisata Nglanggeran",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Gunungkidul",
@@ -110,9 +220,26 @@
     "latitude": -7.837780,
     "longitude": 110.543110,
     "description": "Nglanggeran merupakan desa wisata berbasis komunitas yang diakui secara nasional. Daya tarik utamanya adalah Gunung Api Purba Nglanggeran, kawasan gunung berapi yang tidak aktif berusia jutaan tahun. Desa ini juga dikenal dengan produksi cokelat Nglanggeran yang dibuat dari biji kakao lokal.",
-    "crafts": ["Olahan Cokelat Kakao", "Kerajinan Bambu", "Batik Nglanggeran"],
-    "educational_activities": ["Trekking Gunung Api Purba", "Edukasi pengolahan cokelat dari biji kakao", "Pengamatan bintang malam hari", "Camping di lereng gunung", "Edukasi pertanian kakao"],
-    "facilities": ["Area parkir", "Warung makan", "Homestay", "Pusat pengolahan cokelat", "Toilet", "Mushola"],
+    "crafts": [
+      "Olahan Cokelat Kakao",
+      "Kerajinan Bambu",
+      "Batik Nglanggeran"
+    ],
+    "educational_activities": [
+      "Trekking Gunung Api Purba",
+      "Edukasi pengolahan cokelat dari biji kakao",
+      "Pengamatan bintang malam hari",
+      "Camping di lereng gunung",
+      "Edukasi pertanian kakao"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Warung makan",
+      "Homestay",
+      "Pusat pengolahan cokelat",
+      "Toilet",
+      "Mushola"
+    ],
     "operating_hours": "06.00–18.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; nglanggeran.desa.id",
@@ -120,6 +247,9 @@
   },
   {
     "id": "desa-wisata-bobung",
+    "image": "images/desa-wisata-bobung.jpg",
+    "image_credit": null,
+    "tagline": "Sentra topeng dan wayang kayu dengan ukiran halus khas Gunungkidul.",
     "name": "Desa Wisata Bobung",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Gunungkidul",
@@ -127,9 +257,23 @@
     "latitude": -7.856490,
     "longitude": 110.558280,
     "description": "Bobung dikenal sebagai sentra kerajinan topeng dan wayang kayu di Gunungkidul. Para pengrajin di sini memproduksi topeng Panji, topeng Batik, dan wayang klitik dari kayu pilihan dengan detail ukiran dan pewarnaan yang sangat halus.",
-    "crafts": ["Topeng Kayu Panji", "Topeng Batik", "Wayang Klitik", "Ukiran Kayu Dekoratif"],
-    "educational_activities": ["Workshop mengukir topeng kayu", "Pengenalan karakter wayang dan topeng Jawa", "Demonstrasi proses pengecatan topeng", "Pertunjukan wayang klitik"],
-    "facilities": ["Galeri kerajinan", "Workshop pengrajin", "Toko cinderamata"],
+    "crafts": [
+      "Topeng Kayu Panji",
+      "Topeng Batik",
+      "Wayang Klitik",
+      "Ukiran Kayu Dekoratif"
+    ],
+    "educational_activities": [
+      "Workshop mengukir topeng kayu",
+      "Pengenalan karakter wayang dan topeng Jawa",
+      "Demonstrasi proses pengecatan topeng",
+      "Pertunjukan wayang klitik"
+    ],
+    "facilities": [
+      "Galeri kerajinan",
+      "Workshop pengrajin",
+      "Toko cinderamata"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Sabtu)",
     "contact": null,
     "source": "visitingjogja.com; Dinas Pariwisata Kabupaten Gunungkidul",
@@ -137,6 +281,9 @@
   },
   {
     "id": "desa-wisata-sade-sambirejo",
+    "image": "images/desa-wisata-sade-sambirejo.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata dekat Prambanan dengan tebing Breksi dan candi tersembunyi.",
     "name": "Desa Wisata Sambirejo",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Sleman",
@@ -144,9 +291,22 @@
     "latitude": -7.752260,
     "longitude": 110.491530,
     "description": "Desa wisata yang terletak di kawasan Prambanan ini menawarkan wisata sejarah, budaya, dan pertanian. Pengunjung dapat melakukan trekking menuju tebing Breksi, mengunjungi komplek candi tersembunyi, dan menikmati panorama Candi Prambanan dari ketinggian.",
-    "crafts": ["Batik Jumputan", "Gerabah Lokal"],
-    "educational_activities": ["Trekking Tebing Breksi", "Tur Candi tersembunyi kawasan Prambanan", "Edukasi sejarah Hindu-Buddha di Jawa", "Pertanian organik"],
-    "facilities": ["Area parkir", "Warung makan", "Toilet", "Pemandu wisata lokal"],
+    "crafts": [
+      "Batik Jumputan",
+      "Gerabah Lokal"
+    ],
+    "educational_activities": [
+      "Trekking Tebing Breksi",
+      "Tur Candi tersembunyi kawasan Prambanan",
+      "Edukasi sejarah Hindu-Buddha di Jawa",
+      "Pertanian organik"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Warung makan",
+      "Toilet",
+      "Pemandu wisata lokal"
+    ],
     "operating_hours": "06.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Pokdarwis Sambirejo",
@@ -154,6 +314,9 @@
   },
   {
     "id": "desa-wisata-pentingsari",
+    "image": "images/desa-wisata-pentingsari.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata lereng Merapi dengan kehidupan desa dan seni budaya Jawa.",
     "name": "Desa Wisata Pentingsari",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Sleman",
@@ -161,9 +324,27 @@
     "latitude": -7.643540,
     "longitude": 110.461270,
     "description": "Pentingsari adalah desa wisata berbasis komunitas yang terletak di lereng Gunung Merapi. Desa ini memenangkan berbagai penghargaan pariwisata nasional dan menawarkan pengalaman autentik kehidupan desa seperti bertani, beternak, membatik, dan kegiatan seni budaya Jawa.",
-    "crafts": ["Batik Tulis", "Wayang Kulit", "Anyaman Bambu"],
-    "educational_activities": ["Membajak sawah dan menanam padi", "Membuat batik tulis", "Membuat wayang kulit", "Permainan tradisional Jawa", "Memasak makanan tradisional", "Outbound alam"],
-    "facilities": ["Homestay", "Aula pertemuan", "Area pertanian", "Mushola", "Toilet", "Area parkir"],
+    "crafts": [
+      "Batik Tulis",
+      "Wayang Kulit",
+      "Anyaman Bambu"
+    ],
+    "educational_activities": [
+      "Membajak sawah dan menanam padi",
+      "Membuat batik tulis",
+      "Membuat wayang kulit",
+      "Permainan tradisional Jawa",
+      "Memasak makanan tradisional",
+      "Outbound alam"
+    ],
+    "facilities": [
+      "Homestay",
+      "Aula pertemuan",
+      "Area pertanian",
+      "Mushola",
+      "Toilet",
+      "Area parkir"
+    ],
     "operating_hours": "Tersedia paket kunjungan (reservasi diperlukan)",
     "contact": null,
     "source": "visitingjogja.com; pentingsari.com",
@@ -171,6 +352,9 @@
   },
   {
     "id": "desa-wisata-pulesari",
+    "image": "images/desa-wisata-pulesari.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata salak pondoh di lereng Merapi dengan petik dan outbound.",
     "name": "Desa Wisata Pulesari",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Sleman",
@@ -178,9 +362,23 @@
     "latitude": -7.659820,
     "longitude": 110.366720,
     "description": "Pulesari adalah desa wisata salak pondoh yang terletak di lereng Gunung Merapi. Pengunjung dapat memetik salak langsung dari pohonnya, belajar budidaya salak organik, menikmati produk olahan salak, serta mengikuti aktivitas outbound di alam terbuka.",
-    "crafts": ["Olahan Salak (keripik, sirup, dodol)", "Kerajinan bambu"],
-    "educational_activities": ["Pemetikan salak langsung dari pohon", "Edukasi budidaya salak organik", "Pengolahan produk turunan salak", "Outbound di alam terbuka"],
-    "facilities": ["Kebun salak", "Area outbound", "Warung makanan lokal", "Toilet", "Area parkir"],
+    "crafts": [
+      "Olahan Salak (keripik, sirup, dodol)",
+      "Kerajinan bambu"
+    ],
+    "educational_activities": [
+      "Pemetikan salak langsung dari pohon",
+      "Edukasi budidaya salak organik",
+      "Pengolahan produk turunan salak",
+      "Outbound di alam terbuka"
+    ],
+    "facilities": [
+      "Kebun salak",
+      "Area outbound",
+      "Warung makanan lokal",
+      "Toilet",
+      "Area parkir"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Pokdarwis Pulesari",
@@ -188,6 +386,9 @@
   },
   {
     "id": "sentra-kerajinan-prambanan",
+    "image": "images/sentra-kerajinan-prambanan.jpg",
+    "image_credit": null,
+    "tagline": "Sentra kerajinan terpadu Bantul dengan pasar seni dan galeri batik.",
     "name": "Desa Wisata Gabusan (Sentra Kerajinan)",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Bantul",
@@ -195,9 +396,25 @@
     "latitude": -7.872450,
     "longitude": 110.353020,
     "description": "Kawasan Gabusan merupakan sentra industri kerajinan terpadu yang menampung berbagai pengrajin dari seluruh Bantul. Di sini terdapat pasar seni dan kerajinan, galeri batik, kerajinan kulit, perak, dan berbagai produk khas DIY yang dipasarkan untuk wisatawan domestik maupun mancanegara.",
-    "crafts": ["Batik", "Kerajinan Kulit", "Perhiasan Perak", "Kerajinan Kayu", "Anyaman"],
-    "educational_activities": ["Demonstrasi membatik", "Workshop kerajinan kulit", "Pengenalan proses produksi kerajinan Bantul"],
-    "facilities": ["Pasar seni terpadu", "Galeri pamer", "Area parkir luas", "Food court", "Toilet"],
+    "crafts": [
+      "Batik",
+      "Kerajinan Kulit",
+      "Perhiasan Perak",
+      "Kerajinan Kayu",
+      "Anyaman"
+    ],
+    "educational_activities": [
+      "Demonstrasi membatik",
+      "Workshop kerajinan kulit",
+      "Pengenalan proses produksi kerajinan Bantul"
+    ],
+    "facilities": [
+      "Pasar seni terpadu",
+      "Galeri pamer",
+      "Area parkir luas",
+      "Food court",
+      "Toilet"
+    ],
     "operating_hours": "09.00–17.00 WIB (Selasa–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Dinas Perindustrian dan Perdagangan DIY",
@@ -205,6 +422,9 @@
   },
   {
     "id": "desa-wisata-giriloyo",
+    "image": "images/desa-wisata-giriloyo.jpg",
+    "image_credit": null,
+    "tagline": "Sentra batik tulis tradisional dengan motif klasik khas Yogyakarta.",
     "name": "Desa Wisata Giriloyo",
     "category": "Sentra Kerajinan Edukatif",
     "region": "Kabupaten Bantul",
@@ -212,9 +432,22 @@
     "latitude": -7.944290,
     "longitude": 110.396150,
     "description": "Giriloyo merupakan sentra batik tulis tradisional yang berlokasi di kawasan Imogiri. Motif batik yang dihasilkan sangat beragam dan bernilai seni tinggi, mencakup motif klasik Yogyakarta seperti Sido Mukti, Truntum, dan Parang. Pengunjung dapat belajar membatik langsung dari pengrajin berpengalaman.",
-    "crafts": ["Batik Tulis Tradisional", "Batik Motif Klasik Yogyakarta"],
-    "educational_activities": ["Workshop membatik tulis", "Pengenalan motif batik klasik Yogyakarta", "Proses pewarnaan alami batik", "Tur sanggar batik tulis"],
-    "facilities": ["Sanggar batik tulis", "Showroom batik", "Area workshop pengunjung", "Toilet"],
+    "crafts": [
+      "Batik Tulis Tradisional",
+      "Batik Motif Klasik Yogyakarta"
+    ],
+    "educational_activities": [
+      "Workshop membatik tulis",
+      "Pengenalan motif batik klasik Yogyakarta",
+      "Proses pewarnaan alami batik",
+      "Tur sanggar batik tulis"
+    ],
+    "facilities": [
+      "Sanggar batik tulis",
+      "Showroom batik",
+      "Area workshop pengunjung",
+      "Toilet"
+    ],
     "operating_hours": "08.00–17.00 WIB (Senin–Sabtu)",
     "contact": null,
     "source": "visitingjogja.com; Dinas Pariwisata Kabupaten Bantul",
@@ -222,6 +455,9 @@
   },
   {
     "id": "desa-wisata-dlingo",
+    "image": "images/desa-wisata-dlingo.jpg",
+    "image_credit": null,
+    "tagline": "Wisata hutan pinus dan gardu pandang dengan panorama Yogyakarta.",
     "name": "Desa Wisata Dlingo",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Bantul",
@@ -229,9 +465,22 @@
     "latitude": -7.944220,
     "longitude": 110.424590,
     "description": "Kawasan Dlingo-Mangunan dikenal dengan hutan pinus yang indah dan deretan gardu pandang yang menawarkan pemandangan Kota Yogyakarta dan persawahan dari ketinggian. Desa ini mengembangkan wisata alam dengan konsep ekowisata berbasis masyarakat lokal.",
-    "crafts": ["Kerajinan dari kayu pinus", "Produk olahan hutan non-kayu"],
-    "educational_activities": ["Fotografi di hutan pinus", "Trekking jalur Dlingo", "Edukasi pengelolaan hutan berbasis masyarakat"],
-    "facilities": ["Gardu pandang", "Area parkir", "Warung makan", "Toilet", "Area camping"],
+    "crafts": [
+      "Kerajinan dari kayu pinus",
+      "Produk olahan hutan non-kayu"
+    ],
+    "educational_activities": [
+      "Fotografi di hutan pinus",
+      "Trekking jalur Dlingo",
+      "Edukasi pengelolaan hutan berbasis masyarakat"
+    ],
+    "facilities": [
+      "Gardu pandang",
+      "Area parkir",
+      "Warung makan",
+      "Toilet",
+      "Area camping"
+    ],
     "operating_hours": "06.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Pokdarwis Mangunan",
@@ -239,6 +488,9 @@
   },
   {
     "id": "desa-wisata-bejiharjo",
+    "image": "images/desa-wisata-bejiharjo.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata Goa Pindul dengan cave tubing dan arung jeram Sungai Oyo.",
     "name": "Desa Wisata Bejiharjo",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Gunungkidul",
@@ -246,9 +498,24 @@
     "latitude": -7.904590,
     "longitude": 110.653130,
     "description": "Bejiharjo adalah desa wisata yang terkenal dengan Goa Pindul, destinasi wisata susur gua (cave tubing) yang sangat populer. Selain cave tubing, desa ini menawarkan arung jeram di Sungai Oyo, trekking, dan wisata pertanian. Pengelolaan wisata dilakukan sepenuhnya oleh masyarakat lokal.",
-    "crafts": ["Kerajinan tempurung kelapa", "Produk olahan singkong lokal"],
-    "educational_activities": ["Cave tubing Goa Pindul", "Arung jeram Sungai Oyo", "Edukasi geologi karst Gunungkidul", "Trekking dan wisata alam"],
-    "facilities": ["Area parkir", "Warung makan", "Penyewaan alat cave tubing", "Homestay", "Toilet", "Mushola"],
+    "crafts": [
+      "Kerajinan tempurung kelapa",
+      "Produk olahan singkong lokal"
+    ],
+    "educational_activities": [
+      "Cave tubing Goa Pindul",
+      "Arung jeram Sungai Oyo",
+      "Edukasi geologi karst Gunungkidul",
+      "Trekking dan wisata alam"
+    ],
+    "facilities": [
+      "Area parkir",
+      "Warung makan",
+      "Penyewaan alat cave tubing",
+      "Homestay",
+      "Toilet",
+      "Mushola"
+    ],
     "operating_hours": "07.00–17.00 WIB (Senin–Minggu)",
     "contact": null,
     "source": "visitingjogja.com; Pokdarwis Desa Bejiharjo",
@@ -256,6 +523,9 @@
   },
   {
     "id": "desa-wisata-candirejo",
+    "image": "images/desa-wisata-candirejo.jpg",
+    "image_credit": null,
+    "tagline": "Desa wisata dekat Borobudur dengan homestay, delman, dan wisata sepeda.",
     "name": "Desa Wisata Candirejo",
     "category": "Wisata Alternatif",
     "region": "Kabupaten Magelang",
@@ -263,9 +533,24 @@
     "latitude": -7.616500,
     "longitude": 110.199300,
     "description": "Candirejo adalah desa wisata berbasis komunitas yang terletak dekat kawasan Candi Borobudur. Menawarkan pengalaman budaya Jawa yang autentik melalui program homestay, naik delman (andong), wisata sepeda, dan pertunjukan seni tradisional setempat.",
-    "crafts": ["Kerajinan anyaman bambu", "Produk olahan pertanian lokal"],
-    "educational_activities": ["Keliling desa dengan delman/andong", "Wisata sepeda menyusuri persawahan", "Pertunjukan seni tradisional Jawa Tengah", "Edukasi kehidupan pertanian"],
-    "facilities": ["Homestay", "Penyewaan sepeda", "Andong", "Warung makan", "Mushola", "Toilet"],
+    "crafts": [
+      "Kerajinan anyaman bambu",
+      "Produk olahan pertanian lokal"
+    ],
+    "educational_activities": [
+      "Keliling desa dengan delman/andong",
+      "Wisata sepeda menyusuri persawahan",
+      "Pertunjukan seni tradisional Jawa Tengah",
+      "Edukasi kehidupan pertanian"
+    ],
+    "facilities": [
+      "Homestay",
+      "Penyewaan sepeda",
+      "Andong",
+      "Warung makan",
+      "Mushola",
+      "Toilet"
+    ],
     "operating_hours": "Tersedia paket kunjungan (reservasi diperlukan)",
     "contact": null,
     "source": "visitingjogja.com; desawisatacandirejo.com",

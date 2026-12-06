@@ -34,7 +34,12 @@ const STATE = {
   map: null,
   markers: {},
   activeId: null,
-  filters: { search: '', category: '', region: '' },
+  filters: { search: '', category: '', region: '', favoriteOnly: false },
+  favorites: new Set(),
+  heroItems: [],
+  heroIndex: 0,
+  selectionFilter: 'all',
+  recommendedIds: [],
 };
 
 /* ──────────────────────────────────────────────
@@ -202,6 +207,7 @@ async function loadData() {
     renderCards(data);
     updateStats(data);
     hideLoading();
+    initLanding(data);
 
   } catch (error) {
     console.error('Gagal memuat data destinasi:', error);
@@ -213,14 +219,15 @@ async function loadData() {
  * Menerapkan filter search + kategori + wilayah dan memperbarui UI.
  */
 function applyFilters() {
-  const { search, category, region } = STATE.filters;
+  const { search, category, region, favoriteOnly } = STATE.filters;
   const query = search.toLowerCase().trim();
 
   STATE.filteredDestinations = STATE.allDestinations.filter((dest) => {
-    const matchSearch   = !query    || dest.name.toLowerCase().includes(query);
+    const matchSearch = !query || dest.name.toLowerCase().includes(query);
     const matchCategory = !category || dest.category === category;
-    const matchRegion   = !region   || dest.region === region;
-    return matchSearch && matchCategory && matchRegion;
+    const matchRegion = !region || dest.region === region;
+    const matchFavorite = !favoriteOnly || STATE.favorites.has(dest.id);
+    return matchSearch && matchCategory && matchRegion && matchFavorite;
   });
 
   renderMarkers(STATE.filteredDestinations);
@@ -256,7 +263,7 @@ function populateRegionFilter(destinations) {
  * @param {Array} destinations
  */
 function renderCards(destinations) {
-  const list    = document.getElementById('destinationList');
+  const list = document.getElementById('destinationList');
   const countEl = document.getElementById('listCount');
 
   countEl.textContent = `${destinations.length} destinasi`;
@@ -274,11 +281,11 @@ function renderCards(destinations) {
   }
 
   destinations.forEach((dest) => {
-    const isActive      = dest.id === STATE.activeId;
-    const badgeClass    = dest.category === 'Wisata Alternatif' ? 'card__badge--wisata' : 'card__badge--kerajinan';
-    const badgeLabel    = dest.category === 'Wisata Alternatif' ? 'Wisata' : 'Kerajinan';
+    const isActive = dest.id === STATE.activeId;
+    const badgeClass = dest.category === 'Wisata Alternatif' ? 'card__badge--wisata' : 'card__badge--kerajinan';
+    const badgeLabel = dest.category === 'Wisata Alternatif' ? 'Wisata' : 'Kerajinan';
     const verifiedClass = dest.verification_status === 'Terverifikasi' ? 'card__verification--verified' : 'card__verification--unverified';
-    const verifiedIcon  = dest.verification_status === 'Terverifikasi'
+    const verifiedIcon = dest.verification_status === 'Terverifikasi'
       ? `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>`
       : `<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>`;
 
@@ -390,15 +397,15 @@ function populateModal(dest) {
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
     ${dest.region}`;
 
-  document.getElementById('modalAddress').textContent  = dest.address   || 'Alamat belum tersedia.';
-  document.getElementById('modalCoords').textContent   = isValidCoordinate(dest.latitude, dest.longitude)
+  document.getElementById('modalAddress').textContent = dest.address || 'Alamat belum tersedia.';
+  document.getElementById('modalCoords').textContent = isValidCoordinate(dest.latitude, dest.longitude)
     ? `${dest.latitude}, ${dest.longitude}` : 'Koordinat tidak tersedia.';
   document.getElementById('modalDescription').textContent = dest.description || 'Deskripsi belum tersedia.';
 
   // Helper: tampilkan/sembunyikan section tag list
   function renderTags(sectionId, listId, items) {
     const section = document.getElementById(sectionId);
-    const list    = document.getElementById(listId);
+    const list = document.getElementById(listId);
     if (items && items.length > 0) {
       list.innerHTML = items.map((i) => `<li>${i}</li>`).join('');
       section.style.display = '';
@@ -406,7 +413,7 @@ function populateModal(dest) {
       section.style.display = 'none';
     }
   }
-  renderTags('modalCraftsSection',     'modalCrafts',     dest.crafts);
+  renderTags('modalCraftsSection', 'modalCrafts', dest.crafts);
   renderTags('modalActivitiesSection', 'modalActivities', dest.educational_activities);
   renderTags('modalFacilitiesSection', 'modalFacilities', dest.facilities);
 
@@ -432,18 +439,17 @@ function populateModal(dest) {
   document.getElementById('modalSource').textContent = dest.source || 'Tidak diketahui';
   const verEl = document.getElementById('modalVerification');
   verEl.textContent = dest.verification_status;
-  verEl.className = `modal__verification ${
-    dest.verification_status === 'Terverifikasi' ? 'modal__verification--verified' : 'modal__verification--unverified'
-  }`;
+  verEl.className = `modal__verification ${dest.verification_status === 'Terverifikasi' ? 'modal__verification--verified' : 'modal__verification--unverified'
+    }`;
 
   // Tombol Google Maps Direction
   const dirBtn = document.getElementById('modalDirections');
   if (isValidCoordinate(dest.latitude, dest.longitude)) {
     const url = `https://www.google.com/maps/dir/?api=1&destination=${dest.latitude},${dest.longitude}`;
-    dirBtn.onclick  = () => window.open(url, '_blank', 'noopener,noreferrer');
+    dirBtn.onclick = () => window.open(url, '_blank', 'noopener,noreferrer');
     dirBtn.disabled = false;
   } else {
-    dirBtn.onclick  = null;
+    dirBtn.onclick = null;
     dirBtn.disabled = true;
   }
 }
@@ -479,23 +485,669 @@ function showLoadError() {
 }
 
 /* ──────────────────────────────────────────────
+   5b. MODUL LANDING (HERO, DESTINASI PILIHAN, FAVORIT)
+   ────────────────────────────────────────────── */
+
+const FAVORITES_KEY = 'jelajahjogja_favorites';
+const BOOKMARK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+let heroTimer = null;
+let heroBgInitialized = false;
+
+/** Cek preferensi gerakan minimal pengguna. */
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Escape teks agar aman dimasukkan ke HTML/atribut. */
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Helper gambar: mengembalikan jalur gambar destinasi.
+ * @param {Object} dest
+ * @returns {string}
+ */
+function getImage(dest) {
+  if (!dest) return '';
+  return dest.image || `images/${dest.id}.jpg`;
+}
+
+/**
+ * Fallback gambar: sembunyikan gambar rusak dan tampilkan gradien + ikon pin
+ * lewat class CSS pada pembungkusnya.
+ * @param {HTMLImageElement} img
+ */
+function applyImageFallback(img) {
+  if (!img) return;
+  img.classList.add('is-fallback-image');
+  img.removeAttribute('src');
+  const holder = img.closest('.photo, .hero__layer');
+  if (holder) holder.classList.add('is-fallback');
+}
+
+/** Membuat elemen <img> dengan fallback terpasang. */
+function createPhotoImg(dest, options = {}) {
+  const img = document.createElement('img');
+  img.src = getImage(dest);
+  img.alt = options.alt != null ? options.alt : `Foto ${dest.name}`;
+  img.width = options.width || 800;
+  img.height = options.height || 1000;
+  img.decoding = 'async';
+  if (options.eager) {
+    img.loading = 'eager';
+    img.fetchPriority = 'high';
+  } else {
+    img.loading = 'lazy';
+  }
+  if (options.className) img.className = options.className;
+  img.addEventListener('error', () => applyImageFallback(img), { once: true });
+  return img;
+}
+
+/* ── Favorit ── */
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) {
+      STATE.favorites = new Set(parsed.filter((id) => typeof id === 'string'));
+    }
+  } catch (err) {
+    console.warn('Favorit tidak dapat dimuat:', err);
+    STATE.favorites = new Set();
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify([...STATE.favorites]));
+  } catch (err) {
+    console.warn('Favorit tidak dapat disimpan:', err);
+  }
+}
+
+function toggleFavorite(id) {
+  if (!id) return;
+  if (STATE.favorites.has(id)) STATE.favorites.delete(id);
+  else STATE.favorites.add(id);
+  saveFavorites();
+  updateFavoriteUI();
+  if (STATE.filters.favoriteOnly) applyFilters();
+}
+
+function updateFavoriteUI() {
+  const count = STATE.favorites.size;
+
+  document.querySelectorAll('[data-fav-id]').forEach((btn) => {
+    const active = STATE.favorites.has(btn.dataset.favId);
+    btn.classList.toggle('is-favorite', active);
+    btn.setAttribute('aria-pressed', String(active));
+    const label = btn.dataset.favLabel || 'destinasi';
+    btn.setAttribute('aria-label', active ? `Hapus ${label} dari favorit` : `Simpan ${label} ke favorit`);
+  });
+
+  document.querySelectorAll('[data-fav-count]').forEach((el) => {
+    el.textContent = String(count);
+    el.hidden = count === 0;
+  });
+
+  document.querySelectorAll('[data-favorite-filter]').forEach((btn) => {
+    btn.classList.toggle('is-active', STATE.filters.favoriteOnly);
+    btn.setAttribute('aria-pressed', String(STATE.filters.favoriteOnly));
+  });
+
+  const navFav = document.getElementById('navFavBtn');
+  if (navFav) navFav.setAttribute('aria-pressed', String(STATE.filters.favoriteOnly));
+}
+
+function setFavoriteFilter(on) {
+  STATE.filters.favoriteOnly = Boolean(on);
+  applyFilters();
+  updateFavoriteUI();
+}
+
+function toggleFavoriteFilter() {
+  setFavoriteFilter(!STATE.filters.favoriteOnly);
+}
+
+/* ── Navigasi & gulir ── */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'instant' : 'smooth', block: 'start' });
+}
+
+function closeMobileNav() {
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+  if (nav) nav.classList.remove('is-open');
+  if (toggle) {
+    toggle.classList.remove('is-active');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Buka menu navigasi');
+  }
+}
+
+function openSidebar() {
+  closeMobileNav();
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar) sidebar.classList.add('is-open');
+  scrollToSection('peta');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar')?.classList.remove('is-open');
+}
+
+function resetAllFilters() {
+  STATE.filters = { search: '', category: '', region: '', favoriteOnly: false };
+  const searchInput = document.getElementById('searchInput');
+  const categorySelect = document.getElementById('filterCategory');
+  const regionSelect = document.getElementById('filterRegion');
+  const searchClear = document.getElementById('searchClear');
+  if (searchInput) searchInput.value = '';
+  if (categorySelect) categorySelect.value = '';
+  if (regionSelect) regionSelect.value = '';
+  if (searchClear) searchClear.hidden = true;
+  applyFilters();
+  updateFavoriteUI();
+}
+
+function initNavbar() {
+  const navbar = document.getElementById('siteNavbar');
+  if (!navbar) return;
+
+  const syncNavbar = () => navbar.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', syncNavbar, { passive: true });
+  syncNavbar();
+
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-active', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    });
+    nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 960) closeMobileNav();
+      });
+    });
+  }
+
+  document.getElementById('navSidebarTrigger')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    openSidebar();
+  });
+
+  document.querySelector('.navbar__brand')?.addEventListener('click', () => {
+    if (window.innerWidth <= 960) closeMobileNav();
+  });
+}
+
+function initMapVisibility() {
+  const section = document.getElementById('peta');
+  if (section && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && STATE.map) STATE.map.invalidateSize();
+      });
+    }, { threshold: 0.15 });
+    observer.observe(section);
+  }
+  window.addEventListener('resize', () => {
+    if (STATE.map) STATE.map.invalidateSize();
+  });
+}
+
+/* ── Hero ── */
+function pickHeroItems(data) {
+  const verified = data.filter((d) => d.verification_status === 'Terverifikasi');
+  const others = data.filter((d) => d.verification_status !== 'Terverifikasi');
+  return [...verified, ...others].slice(0, 10);
+}
+
+function createBookmarkButton(dest, className) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = className;
+  btn.dataset.favId = dest.id;
+  btn.dataset.favLabel = dest.name;
+  btn.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-label', `Simpan ${dest.name} ke favorit`);
+  btn.innerHTML = BOOKMARK_SVG;
+  btn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleFavorite(dest.id);
+  });
+  return btn;
+}
+
+function createHeroCard(dest, index) {
+  const card = document.createElement('article');
+  card.className = 'hero-card';
+  card.dataset.index = String(index);
+  card.dataset.id = dest.id;
+  card.tabIndex = 0;
+  card.setAttribute('role', 'listitem');
+  card.setAttribute('aria-label', `${dest.name}, ${dest.region}`);
+
+  const media = document.createElement('div');
+  media.className = 'hero-card__media photo';
+  media.appendChild(createPhotoImg(dest, { width: 600, height: 800 }));
+  media.appendChild(createBookmarkButton(dest, 'hero-card__bookmark'));
+
+  const dots = document.createElement('div');
+  dots.className = 'hero-card__dots';
+  dots.innerHTML = '<span></span><span></span><span></span>';
+  media.appendChild(dots);
+
+  const info = document.createElement('div');
+  info.className = 'hero-card__info';
+  const region = document.createElement('p');
+  region.className = 'hero-card__region';
+  region.textContent = dest.region;
+  const name = document.createElement('h3');
+  name.className = 'hero-card__name';
+  name.textContent = dest.name;
+  info.append(region, name);
+  media.appendChild(info);
+
+  card.appendChild(media);
+  card.addEventListener('click', () => setHeroActive(index));
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setHeroActive(index);
+    }
+  });
+  return card;
+}
+
+function renderHero(data) {
+  STATE.heroItems = pickHeroItems(data);
+  const track = document.getElementById('heroTrack');
+  const indicator = document.getElementById('heroIndicator');
+  const totalEl = document.getElementById('heroTotal');
+  if (!track || !indicator) return;
+
+  track.innerHTML = '';
+  indicator.innerHTML = '';
+
+  if (STATE.heroItems.length === 0) {
+    updateHeroContent(null);
+    return;
+  }
+
+  STATE.heroItems.forEach((dest, index) => {
+    track.appendChild(createHeroCard(dest, index));
+    const dot = document.createElement('span');
+    dot.className = 'hero__progress-dot';
+    indicator.appendChild(dot);
+  });
+
+  if (totalEl) totalEl.textContent = String(STATE.heroItems.length).padStart(2, '0');
+  STATE.heroIndex = 0;
+  setHeroActive(0, { scroll: false });
+  startHeroAutoplay();
+}
+
+function updateHeroContent(dest) {
+  const regionEl = document.getElementById('heroActiveRegion');
+  const nameEl = document.getElementById('heroActiveName');
+  const taglineEl = document.getElementById('heroActiveTagline');
+  if (!dest) {
+    if (regionEl) regionEl.textContent = '';
+    if (nameEl) nameEl.textContent = '';
+    if (taglineEl) taglineEl.textContent = '';
+    return;
+  }
+  if (regionEl) regionEl.textContent = dest.region || '';
+  if (nameEl) nameEl.textContent = dest.name || '';
+  if (taglineEl) {
+    taglineEl.textContent = dest.tagline
+      || (dest.description ? `${dest.description.slice(0, 77).trim()}…` : '');
+  }
+}
+
+function setHeroBackground(dest) {
+  const layers = [...document.querySelectorAll('#heroBackdrop .hero__layer')];
+  if (!layers.length || !dest) return;
+
+  if (!heroBgInitialized) {
+    const layer = layers[0];
+    const img = layer.querySelector('.hero__photo');
+    layer.classList.remove('is-fallback');
+    if (img) {
+      img.classList.remove('is-fallback-image');
+      img.onerror = () => applyImageFallback(img);
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+      img.src = getImage(dest);
+      img.alt = '';
+    }
+    layer.classList.add('is-active');
+    heroBgInitialized = true;
+    return;
+  }
+
+  const active = layers.find((layer) => layer.classList.contains('is-active')) || layers[0];
+  const next = layers.find((layer) => layer !== active) || layers[0];
+  const img = next.querySelector('.hero__photo');
+
+  next.classList.remove('is-fallback');
+  if (img) {
+    img.classList.remove('is-fallback-image');
+    img.onerror = () => applyImageFallback(img);
+    img.loading = 'lazy';
+    img.src = getImage(dest);
+    img.alt = '';
+  }
+  next.classList.add('is-active');
+  active.classList.remove('is-active');
+}
+
+function setHeroActive(index, options = {}) {
+  const total = STATE.heroItems.length;
+  if (total === 0) return;
+
+  let target = index;
+  if (options.wrap) target = ((index % total) + total) % total;
+  if (target < 0) target = 0;
+  if (target >= total) target = total - 1;
+
+  STATE.heroIndex = target;
+
+  const cards = [...document.querySelectorAll('#heroTrack .hero-card')];
+  cards.forEach((card, i) => card.classList.toggle('is-active', i === target));
+
+  const dots = [...document.querySelectorAll('#heroIndicator .hero__progress-dot')];
+  dots.forEach((dot, i) => dot.classList.toggle('is-active', i === target));
+
+  const currentEl = document.getElementById('heroCurrent');
+  if (currentEl) currentEl.textContent = String(target + 1).padStart(2, '0');
+
+  const dest = STATE.heroItems[target];
+  updateHeroContent(dest);
+  setHeroBackground(dest);
+
+  if (options.scroll !== false) {
+    const viewport = document.querySelector('#heroCarousel .hero__viewport');
+    const card = cards[target];
+    if (viewport && card) {
+      const left = Math.max(0, card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2);
+      viewport.scrollTo({
+        left,
+        behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+      });
+    }
+  }
+}
+
+function startHeroAutoplay() {
+  if (prefersReducedMotion() || STATE.heroItems.length === 0) return;
+  stopHeroAutoplay();
+  heroTimer = window.setInterval(() => {
+    setHeroActive(STATE.heroIndex + 1, { wrap: true });
+  }, 6000);
+}
+
+function stopHeroAutoplay() {
+  if (heroTimer !== null) {
+    window.clearInterval(heroTimer);
+    heroTimer = null;
+  }
+}
+
+/* ── Destinasi Pilihan ── */
+function getSelectionInterests(data) {
+  const set = new Set();
+  data.forEach((dest) => {
+    if (Array.isArray(dest.interests)) {
+      dest.interests.forEach((interest) => {
+        if (typeof interest === 'string') set.add(interest);
+      });
+    }
+  });
+  return [...set];
+}
+
+function renderSelectionChips(data) {
+  const wrap = document.getElementById('selectionChips');
+  if (!wrap) return;
+
+  const chips = [
+    { value: 'all', label: 'Semua' },
+    { value: 'Wisata Alternatif', label: 'Wisata Alternatif' },
+    { value: 'Sentra Kerajinan Edukatif', label: 'Sentra Kerajinan Edukatif' },
+  ];
+  getSelectionInterests(data).forEach((name) => {
+    chips.push({ value: `interest:${name}`, label: name });
+  });
+
+  wrap.innerHTML = '';
+  chips.forEach((chip) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `chip${STATE.selectionFilter === chip.value ? ' is-active' : ''}`;
+    btn.dataset.filter = chip.value;
+    btn.textContent = chip.label;
+    btn.setAttribute('aria-pressed', String(STATE.selectionFilter === chip.value));
+    btn.addEventListener('click', () => {
+      STATE.selectionFilter = chip.value;
+      wrap.querySelectorAll('.chip').forEach((el) => {
+        const on = el.dataset.filter === chip.value;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-pressed', String(on));
+      });
+      renderSelectionGrid();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function createSelectionCard(dest) {
+  const isWisata = dest.category === 'Wisata Alternatif';
+  const card = document.createElement('article');
+  card.className = 'selection-card';
+  card.tabIndex = 0;
+  card.dataset.id = dest.id;
+  card.setAttribute('role', 'listitem');
+  card.setAttribute('aria-label', `${dest.name}, ${dest.region}`);
+
+  const media = document.createElement('div');
+  media.className = 'selection-card__media photo';
+  media.appendChild(createPhotoImg(dest, { width: 640, height: 800 }));
+  media.appendChild(createBookmarkButton(dest, 'selection-card__bookmark'));
+
+  const overlay = document.createElement('div');
+  overlay.className = 'selection-card__overlay';
+  const badge = document.createElement('span');
+  badge.className = `selection-card__badge ${isWisata ? 'selection-card__badge--wisata' : 'selection-card__badge--kerajinan'}`;
+  badge.textContent = isWisata ? 'Wisata' : 'Kerajinan';
+  const name = document.createElement('h3');
+  name.className = 'selection-card__name';
+  name.textContent = dest.name;
+  const region = document.createElement('p');
+  region.className = 'selection-card__region';
+  region.textContent = dest.region;
+  overlay.append(badge, name, region);
+  media.appendChild(overlay);
+
+  card.appendChild(media);
+  card.addEventListener('click', () => focusDestination(dest.id));
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      focusDestination(dest.id);
+    }
+  });
+  return card;
+}
+
+function renderSelectionGrid() {
+  const grid = document.getElementById('selectionGrid');
+  if (!grid) return;
+
+  const filter = STATE.selectionFilter;
+  let items = STATE.allDestinations.filter((dest) => {
+    if (filter === 'all') return true;
+    if (filter.startsWith('interest:')) {
+      const name = filter.slice(9);
+      return Array.isArray(dest.interests) && dest.interests.includes(name);
+    }
+    return dest.category === filter;
+  });
+
+  items = items.slice(0, 8);
+  grid.innerHTML = '';
+
+  if (items.length === 0) {
+    grid.insertAdjacentHTML('beforeend', '<p class="selection__empty">Tidak ada destinasi pada filter ini.</p>');
+    return;
+  }
+
+  items.forEach((dest) => grid.appendChild(createSelectionCard(dest)));
+  updateFavoriteUI();
+}
+
+/**
+ * Fokus ke destinasi dari kartu/hero: gulir ke peta, aktifkan marker,
+ * dan buka modal memakai fungsi yang sudah ada.
+ * @param {string} id
+ */
+function focusDestination(id) {
+  const dest = STATE.allDestinations.find((d) => d.id === id);
+  if (!dest) return;
+
+  if (!STATE.filteredDestinations.some((d) => d.id === id)) {
+    resetAllFilters();
+  }
+
+  // Gulir seketika agar posisi peta sudah tepat sebelum scroll dikunci modal.
+  document.getElementById('peta')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  window.openModalById(id);
+  window.setTimeout(() => {
+    if (STATE.map) STATE.map.invalidateSize();
+  }, 400);
+}
+window.focusDestination = focusDestination;
+
+function initLandingStatic() {
+  loadFavorites();
+  initNavbar();
+  initMapVisibility();
+  updateFavoriteUI();
+
+  document.getElementById('heroExplore')?.addEventListener('click', () => scrollToSection('peta'));
+
+  document.getElementById('heroViewMap')?.addEventListener('click', () => {
+    const dest = STATE.heroItems[STATE.heroIndex];
+    if (dest) focusDestination(dest.id);
+  });
+
+  document.getElementById('heroPrev')?.addEventListener('click', () => {
+    setHeroActive(STATE.heroIndex - 1, { wrap: true });
+  });
+  document.getElementById('heroNext')?.addEventListener('click', () => {
+    setHeroActive(STATE.heroIndex + 1, { wrap: true });
+  });
+
+  // Hentikan putar otomatis saat hero keluar dari layar
+  const heroSection = document.getElementById('beranda');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) startHeroAutoplay();
+        else stopHeroAutoplay();
+      });
+    }, { threshold: 0.25 });
+    heroObserver.observe(heroSection);
+  }
+
+  const carousel = document.getElementById('heroCarousel');
+  if (carousel) {
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setHeroActive(STATE.heroIndex - 1, { wrap: true });
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setHeroActive(STATE.heroIndex + 1, { wrap: true });
+      }
+    });
+    carousel.addEventListener('mouseenter', stopHeroAutoplay);
+    carousel.addEventListener('mouseleave', startHeroAutoplay);
+    carousel.addEventListener('focusin', stopHeroAutoplay);
+    carousel.addEventListener('focusout', (event) => {
+      if (!carousel.contains(event.relatedTarget)) startHeroAutoplay();
+    });
+  }
+
+  document.getElementById('selectionSeeAll')?.addEventListener('click', () => {
+    resetAllFilters();
+    scrollToSection('peta');
+  });
+
+  document.getElementById('favoriteFilter')?.addEventListener('click', toggleFavoriteFilter);
+  document.getElementById('navFavBtn')?.addEventListener('click', () => {
+    setFavoriteFilter(true);
+    openSidebar();
+  });
+  document.getElementById('navRecommendation')?.addEventListener('click', () => {
+    if (typeof window.openRecommendationWizard === 'function') window.openRecommendationWizard();
+  });
+
+  if (typeof window.openRecommendationWizard === 'function') {
+    const heroBtn = document.getElementById('heroRecommend');
+    const navBtn = document.getElementById('navRecommendation');
+    if (heroBtn) heroBtn.hidden = false;
+    if (navBtn) navBtn.hidden = false;
+  }
+}
+
+function initLanding(data) {
+  renderHero(data);
+  renderSelectionChips(data);
+  renderSelectionGrid();
+  updateFavoriteUI();
+}
+
+/* ──────────────────────────────────────────────
    6. MODUL EVENT
    ────────────────────────────────────────────── */
 
 function bindEvents() {
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
+  let searchScrolled = false;
 
   searchInput.addEventListener('input', (e) => {
     STATE.filters.search = e.target.value;
     searchClear.hidden = !e.target.value;
     applyFilters();
+
+    const query = e.target.value.trim();
+    if (query && !searchScrolled) {
+      searchScrolled = true;
+      scrollToSection('peta');
+    }
+    if (!query) searchScrolled = false;
   });
 
   searchClear.addEventListener('click', () => {
     searchInput.value = '';
     searchClear.hidden = true;
     STATE.filters.search = '';
+    searchScrolled = false;
     applyFilters();
     searchInput.focus();
   });
@@ -511,12 +1163,8 @@ function bindEvents() {
   });
 
   document.getElementById('resetFilter').addEventListener('click', () => {
-    STATE.filters = { search: '', category: '', region: '' };
-    document.getElementById('searchInput').value     = '';
-    document.getElementById('filterCategory').value  = '';
-    document.getElementById('filterRegion').value    = '';
-    document.getElementById('searchClear').hidden    = true;
-    applyFilters();
+    resetAllFilters();
+    searchScrolled = false;
   });
 
   document.getElementById('modalClose').addEventListener('click', closeModal);
@@ -531,22 +1179,9 @@ function bindEvents() {
     }
   });
 
-  // Mobile sidebar toggle
-  const menuToggle = document.getElementById('menuToggle');
-  const sidebar    = document.getElementById('sidebar');
-
-  menuToggle.addEventListener('click', () => {
-    const isOpen = sidebar.classList.toggle('is-open');
-    menuToggle.classList.toggle('is-active', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
+  // Menutup panel sidebar ponsel saat peta diketuk
   document.getElementById('map').addEventListener('click', () => {
-    if (window.innerWidth <= 768 && sidebar.classList.contains('is-open')) {
-      sidebar.classList.remove('is-open');
-      menuToggle.classList.remove('is-active');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }
+    if (window.innerWidth <= 768) closeSidebar();
   });
 }
 
@@ -563,19 +1198,20 @@ function init() {
     console.error('Inisialisasi peta gagal:', err.message);
     const mapEl = document.getElementById('map');
     if (mapEl) {
-      mapEl.style.cssText = 'display:flex;align-items:center;justify-content:center;background:#EEF2FF;';
+      mapEl.classList.add('map--error');
       mapEl.innerHTML = `
-        <div style="text-align:center;padding:32px;max-width:320px;font-family:inherit">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" style="margin-bottom:14px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-          <p style="font-size:0.92rem;color:#6B7280;margin:0 0 14px">Peta tidak dapat dimuat.<br>Periksa koneksi internet Anda.</p>
-          <button onclick="location.reload()" style="padding:8px 20px;background:#1A56DB;color:#fff;border:none;border-radius:6px;font-size:0.82rem;cursor:pointer;font-family:inherit">Coba Lagi</button>
+        <div class="map-error">
+          <svg class="map-error__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <p class="map-error__text">Peta tidak dapat dimuat.<br>Periksa koneksi internet Anda.</p>
+          <button class="btn btn--primary btn--sm" onclick="location.reload()">Coba Lagi</button>
         </div>`;
     }
     // STATE.map tetap null — guard di renderMarkers() & flyToLocation() menangani ini
   }
 
-  bindEvents(); // selalu dijalankan
-  loadData();   // selalu dijalankan
+  initLandingStatic(); // navbar, favorit, observer peta, tombol statis
+  bindEvents();        // selalu dijalankan
+  loadData();          // selalu dijalankan
 }
 
 // Script ini di-load dengan defer, sehingga DOM sudah siap saat dieksekusi.
