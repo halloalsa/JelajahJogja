@@ -236,7 +236,7 @@
     setReviewListMessage('Memuat ulasan…');
 
     try {
-      const query = 'reviews?select=id,nickname,rating,comment,is_sample,created_at'
+      const query = 'reviews?select=id,nickname,rating,comment,created_at'
         + `&destination_id=eq.${encodeURIComponent(id)}`
         + '&order=created_at.desc'
         + `&limit=${MAX_REVIEWS}`;

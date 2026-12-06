@@ -418,17 +418,6 @@
   color: var(--text-1);
 }
 
-.review-item__sample {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 2px 7px;
-  border-radius: var(--r-full);
-  background: var(--accent-soft);
-  color: var(--unverified);
-  border: 1px solid rgba(250, 204, 21, 0.45);
-}
-
 .review-item__meta {
   display: flex;
   flex-wrap: wrap;
