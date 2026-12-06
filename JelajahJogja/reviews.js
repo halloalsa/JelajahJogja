@@ -203,13 +203,6 @@
 
       head.appendChild(nickname);
 
-      if (row.is_sample === true) {
-        const sample = document.createElement('span');
-        sample.className = 'review-item__sample';
-        sample.textContent = 'Contoh';
-        head.appendChild(sample);
-      }
-
       const meta = document.createElement('div');
       meta.className = 'review-item__meta';
 
