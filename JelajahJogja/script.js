@@ -40,6 +40,14 @@ const STATE = {
   heroIndex: 0,
   selectionFilter: 'all',
   recommendedIds: [],
+  /** Lokasi pengguna aktif (diisi lbs.js): { lat, lon, accuracy, timestamp }. */
+  userLocation: null,
+  /** Peta id destinasi ke jarak dalam meter (diisi lbs.js). */
+  distances: {},
+  /** Tiga id destinasi terdekat (kNN, k = 3). */
+  nearestIds: [],
+  /** Statistik ulasan per destinasi (diisi reviews.js). */
+  reviewStats: {},
 };
 
 /* ──────────────────────────────────────────────
@@ -202,6 +210,11 @@ async function loadData() {
     STATE.allDestinations = data;
     STATE.filteredDestinations = data;
 
+    const sidebarCount = document.getElementById('sidebarCount');
+    if (sidebarCount) {
+      sidebarCount.textContent = `${data.length} destinasi wisata & kerajinan DIY`;
+    }
+
     populateRegionFilter(data);
     renderMarkers(data);
     renderCards(data);
@@ -229,6 +242,11 @@ function applyFilters() {
     const matchFavorite = !favoriteOnly || STATE.favorites.has(dest.id);
     return matchSearch && matchCategory && matchRegion && matchFavorite;
   });
+
+  // Titik pengait LBS: filter radius dan urutan terdekat (lbs.js).
+  if (typeof window.applyLbsFilters === 'function') {
+    STATE.filteredDestinations = window.applyLbsFilters(STATE.filteredDestinations);
+  }
 
   renderMarkers(STATE.filteredDestinations);
   renderCards(STATE.filteredDestinations);
@@ -302,6 +320,11 @@ function renderCards(destinations) {
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           ${dest.region}
         </p>
+        <p class="card__meta">
+          <span class="card__distance" data-distance-id="${dest.id}" hidden></span>
+          <span class="card__rating" data-rating-id="${dest.id}" hidden></span>
+          <span class="card__nearest" data-nearest-id="${dest.id}" hidden>Terdekat</span>
+        </p>
         <p class="card__description">${dest.description}</p>
         <span class="card__verification ${verifiedClass}">${verifiedIcon} ${dest.verification_status}</span>
       </div>`);
@@ -317,6 +340,10 @@ function renderCards(destinations) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
     });
   });
+
+  // Titik pengait label dinamis (jarak & rating) setelah kartu dirender.
+  if (typeof window.updateDistanceUI === 'function') window.updateDistanceUI();
+  if (typeof window.updateReviewLabels === 'function') window.updateReviewLabels();
 }
 
 /**
@@ -452,6 +479,10 @@ function populateModal(dest) {
     dirBtn.onclick = null;
     dirBtn.disabled = true;
   }
+
+  // Titik pengait modal: jarak dari lokasi pengguna dan ulasan.
+  if (typeof window.updateModalDistance === 'function') window.updateModalDistance(dest);
+  if (typeof window.updateModalReviews === 'function') window.updateModalReviews(dest);
 }
 
 /** Tampilkan overlay modal. */
@@ -655,6 +686,8 @@ function resetAllFilters() {
   if (categorySelect) categorySelect.value = '';
   if (regionSelect) regionSelect.value = '';
   if (searchClear) searchClear.hidden = true;
+  // Titik pengait LBS: kembalikan kontrol jarak ke keadaan awal.
+  if (typeof window.resetLbsControls === 'function') window.resetLbsControls();
   applyFilters();
   updateFavoriteUI();
 }
@@ -979,7 +1012,11 @@ function createSelectionCard(dest) {
   const region = document.createElement('p');
   region.className = 'selection-card__region';
   region.textContent = dest.region;
-  overlay.append(badge, name, region);
+  const distance = document.createElement('p');
+  distance.className = 'selection-card__distance';
+  distance.dataset.distanceId = dest.id;
+  distance.hidden = true;
+  overlay.append(badge, name, region, distance);
   media.appendChild(overlay);
 
   card.appendChild(media);
@@ -1017,6 +1054,8 @@ function renderSelectionGrid() {
 
   items.forEach((dest) => grid.appendChild(createSelectionCard(dest)));
   updateFavoriteUI();
+  if (typeof window.updateDistanceUI === 'function') window.updateDistanceUI();
+  if (typeof window.updateReviewLabels === 'function') window.updateReviewLabels();
 }
 
 /**

@@ -18,11 +18,18 @@
   <!-- Leaflet.js CSS (jsDelivr — lebih stabil dari unpkg untuk lokal) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
 
+  <!-- Leaflet Routing Machine CSS (versi dikunci) -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.css" />
+
   <!-- App CSS -->
   <link rel="stylesheet" href="style.css" />
 
   <!-- Chatbot CSS -->
   <link rel="stylesheet" href="chatbot.css" />
+
+  <!-- CSS fitur LBS (lokasi, jarak, rute, ulasan, privasi) -->
+  <link rel="stylesheet" href="lbs.css" />
 </head>
 
 <body>
@@ -197,7 +204,7 @@
           <!-- Sidebar Header -->
           <div class="sidebar__header">
             <p class="sidebar__header-title">JelajahJogja</p>
-            <p class="sidebar__header-sub">16 destinasi wisata &amp; kerajinan DIY</p>
+            <p class="sidebar__header-sub" id="sidebarCount">Memuat destinasi…</p>
           </div>
 
           <!-- Filter Panel -->
@@ -218,6 +225,34 @@
               <select id="filterRegion" class="filter-select" aria-label="Filter berdasarkan wilayah">
                 <option value="">Semua Wilayah</option>
               </select>
+            </div>
+
+            <div class="filter-group lbs-filter">
+              <span class="filter-group__label">Berdasarkan Lokasi</span>
+
+              <button class="btn btn--outline btn--sm btn--full lbs-sort" id="sortNearest" type="button"
+                aria-pressed="false" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+                Urutkan Terdekat
+              </button>
+
+              <div class="lbs-radius__row">
+                <label class="lbs-radius__label" for="radiusRange">Radius</label>
+                <span class="lbs-radius__value" id="radiusValue">Semua</span>
+              </div>
+              <input type="range" id="radiusRange" class="lbs-radius__range" min="5" max="50" step="5" value="50"
+                aria-label="Radius maksimum jarak destinasi dalam kilometer" disabled />
+
+              <label class="lbs-check" for="radiusAll">
+                <input type="checkbox" id="radiusAll" checked disabled />
+                <span>Semua jarak</span>
+              </label>
+
+              <p class="lbs-hint" id="lbsHint">Kontrol ini aktif setelah lokasi Anda diketahui.</p>
             </div>
 
             <button class="btn btn--outline btn--sm btn--full" id="resetFilter" aria-label="Reset semua filter">
@@ -255,11 +290,40 @@
             </div>
           </section>
 
+          <div class="sidebar__privacy">
+            <p>Lokasi hanya diproses di peramban Anda. Ulasan yang dikirim bersifat publik.</p>
+            <button class="link-button" id="privacyOpen" type="button">Privasi</button>
+          </div>
+
         </aside>
 
         <!-- ===== MAP PANEL ===== -->
         <div class="map-panel">
           <div id="map" role="application" aria-label="Peta interaktif destinasi wisata Yogyakarta"></div>
+
+          <!-- Kontrol lokasi pengguna -->
+          <div class="map-location-wrap">
+            <button class="map-location" id="locateBtn" type="button" aria-label="Dapatkan lokasi saya sekarang">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+              Lokasi Saya
+            </button>
+          </div>
+
+          <!-- Ringkasan rute aktif -->
+          <div class="route-summary" id="routeSummary" role="status" aria-live="polite" hidden>
+            <div class="route-summary__info">
+              <p class="route-summary__title" id="routeSummaryTitle"></p>
+              <p class="route-summary__meta" id="routeSummaryMeta"></p>
+            </div>
+            <button class="route-summary__clear" id="routeClear" type="button">Hapus rute</button>
+          </div>
+
+          <!-- Pesan status LBS -->
+          <div class="map-status" id="mapStatus" role="status" aria-live="polite"></div>
 
           <!-- Map Legend -->
           <div class="map-legend" role="complementary" aria-label="Legenda peta">
@@ -296,6 +360,7 @@
         <div class="modal__badges" id="modalBadges"></div>
         <h2 class="modal__name" id="modalName"></h2>
         <p class="modal__region" id="modalRegion"></p>
+        <p class="modal__rating" id="modalRating" aria-live="polite"></p>
       </div>
 
       <div class="modal__body">
@@ -303,6 +368,7 @@
           <h3 class="modal__section-title">Alamat &amp; Koordinat</h3>
           <p class="modal__address" id="modalAddress"></p>
           <p class="modal__coords" id="modalCoords"></p>
+          <p class="modal__distance" id="modalDistance" hidden></p>
         </div>
 
         <div class="modal__section">
@@ -323,6 +389,53 @@
         <div class="modal__section" id="modalFacilitiesSection">
           <h3 class="modal__section-title">Fasilitas</h3>
           <ul class="modal__tags" id="modalFacilities"></ul>
+        </div>
+
+        <div class="modal__section" id="modalReviewsSection">
+          <h3 class="modal__section-title">Ulasan</h3>
+          <p class="reviews-summary" id="modalReviewStats" aria-live="polite"></p>
+          <div class="review-list" id="reviewList" aria-live="polite"></div>
+
+          <form class="review-form" id="reviewForm" novalidate>
+            <p class="review-form__title">Tulis Ulasan</p>
+
+            <div class="review-form__field">
+              <label for="reviewNickname">Nama panggilan</label>
+              <input id="reviewNickname" name="nickname" type="text" maxlength="30" autocomplete="nickname"
+                placeholder="Maksimal 30 karakter" required />
+            </div>
+
+            <fieldset class="review-form__field review-form__rating">
+              <legend>Rating</legend>
+              <div class="rating-input" id="ratingInput">
+                <input type="radio" id="reviewStar1" name="rating" value="1" />
+                <label for="reviewStar1" aria-label="1 bintang" data-value="1">★</label>
+                <input type="radio" id="reviewStar2" name="rating" value="2" />
+                <label for="reviewStar2" aria-label="2 bintang" data-value="2">★</label>
+                <input type="radio" id="reviewStar3" name="rating" value="3" />
+                <label for="reviewStar3" aria-label="3 bintang" data-value="3">★</label>
+                <input type="radio" id="reviewStar4" name="rating" value="4" />
+                <label for="reviewStar4" aria-label="4 bintang" data-value="4">★</label>
+                <input type="radio" id="reviewStar5" name="rating" value="5" />
+                <label for="reviewStar5" aria-label="5 bintang" data-value="5">★</label>
+              </div>
+            </fieldset>
+
+            <div class="review-form__field">
+              <label for="reviewComment">Komentar</label>
+              <textarea id="reviewComment" name="comment" rows="3" maxlength="300"
+                placeholder="Tulis pengalaman Anda (5–300 karakter)" required></textarea>
+              <p class="review-form__counter"><span id="reviewCounter">0</span> / 300 karakter (minimal 5)</p>
+            </div>
+
+            <div class="review-hp" aria-hidden="true">
+              <label for="reviewWebsite">Website</label>
+              <input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="btn btn--primary btn--full" id="reviewSubmit" type="submit">Kirim Ulasan</button>
+            <p class="review-form__status" id="reviewStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
 
         <div class="modal__info-row" id="modalHoursRow">
@@ -365,13 +478,60 @@
       </div>
 
       <div class="modal__footer">
-        <button class="btn btn--primary btn--full" id="modalDirections">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" aria-hidden="true">
-            <polygon points="3 11 22 2 13 21 11 13 3 11" />
-          </svg>
-          Buka di Google Maps
-        </button>
+        <div class="modal__footer-actions">
+          <button class="btn btn--primary btn--full" id="modalDirections" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11" />
+            </svg>
+            Buka di Google Maps
+          </button>
+          <button class="btn btn--outline btn--full" id="modalRoute" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="19" r="3" />
+              <circle cx="18" cy="5" r="3" />
+              <path d="M9 19h5a4 4 0 0 0 0-8H8a4 4 0 0 1 0-8h4" />
+            </svg>
+            Rute dari Lokasi Saya
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL PRIVASI ===== -->
+  <div class="modal-overlay" id="privacyOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" hidden>
+    <div class="modal privacy-modal" role="document">
+      <button class="modal__close" id="privacyClose" aria-label="Tutup catatan privasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="modal__header">
+        <h2 class="modal__name" id="privacyTitle">Catatan Privasi</h2>
+        <p class="modal__region">Ringkasan cara JelajahJogja menangani data Anda.</p>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__section">
+          <p class="privacy-text">
+            Lokasi hanya diminta ketika Anda menekan tombol <strong>Lokasi Saya</strong>. Lokasi diproses
+            sepenuhnya di peramban untuk menghitung jarak dan rute, lalu tidak dikirim maupun disimpan di
+            server mana pun.
+          </p>
+          <p class="privacy-text">
+            Ulasan hanya menyimpan nama panggilan, rating, komentar, dan waktu pengiriman. Ulasan tidak
+            meminta email maupun koordinat lokasi Anda. Ulasan yang dikirim bersifat publik dan dapat
+            dibaca pengunjung lain.
+          </p>
+          <p class="privacy-text">
+            Izin lokasi dapat dicabut kapan saja melalui pengaturan situs pada peramban Anda. Setelah izin
+            dicabut, fitur lokasi, jarak, dan rute tidak akan bekerja hingga izin diberikan kembali.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -379,8 +539,21 @@
   <!-- Leaflet.js JS (jsDelivr) -->
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
 
+  <!-- Leaflet Routing Machine JS (versi dikunci, harus setelah Leaflet) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+  <!-- Konfigurasi Supabase -->
+  <script src="config.js" defer></script>
+
   <!-- App JS — defer agar eksekusi terjadi setelah semua script di atas selesai -->
   <script src="script.js" defer></script>
+
+  <!-- LBS (lokasi, jarak, radius, rute) — setelah script.js -->
+  <script src="lbs.js" defer></script>
+
+  <!-- Ulasan Supabase — setelah script.js -->
+  <script src="reviews.js" defer></script>
 
   <!-- Chatbot JS — defer, bergantung pada STATE yang diisi script.js -->
   <script src="chatbot.js" defer></script>
