@@ -2585,3 +2585,56 @@ body {
     transform: none;
   }
 }
+
+
+/* ── Brand navbar (logo + wordmark) ── */
+.navbar__brand {
+  gap: 12px;
+}
+
+.navbar__logo,
+.navbar:not(.is-scrolled) .navbar__logo {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--primary-fresh) 0%, var(--primary) 100%);
+  box-shadow: 0 4px 12px rgba(11, 122, 92, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform var(--t), box-shadow var(--t);
+}
+
+.navbar:not(.is-scrolled) .navbar__logo {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+}
+
+.navbar__brand:hover .navbar__logo {
+  background: linear-gradient(145deg, var(--primary-fresh) 0%, var(--primary) 100%);
+  transform: translateY(-1px) rotate(-4deg);
+}
+
+.navbar__title-main {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.navbar__title-accent {
+  color: var(--primary-fresh);
+}
+
+.navbar:not(.is-scrolled) .navbar__title-accent {
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .navbar__title-main {
+    font-size: 1.12rem;
+  }
+
+  .navbar__logo,
+  .navbar:not(.is-scrolled) .navbar__logo {
+    width: 38px;
+    height: 38px;
+  }
+}
