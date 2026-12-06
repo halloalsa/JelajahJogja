@@ -1,0 +1,110 @@
+/* ============================================================
+   JelajahJogja — search-suggest.css
+   Gaya daftar saran pencarian di bawah kotak pencarian navbar.
+   ============================================================ */
+
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-fresh) transparent;
+}
+
+.search-suggest[hidden] {
+  display: none !important;
+}
+
+.search-suggest::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-suggest::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: var(--r-full);
+}
+
+.search-suggest__heading {
+  padding: 6px 9px 4px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.search-suggest__option {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--t);
+}
+
+.search-suggest__option:hover,
+.search-suggest__option.is-active {
+  background: var(--mint);
+}
+
+.search-suggest__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-1);
+}
+
+.search-suggest__name mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--unverified);
+}
+
+.search-suggest__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.69rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.search-suggest__empty {
+  padding: 10px 9px;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.search-suggest__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .search-suggest {
+    position: fixed;
+    top: calc(var(--navbar-h) + 6px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: 60vh;
+  }
+}

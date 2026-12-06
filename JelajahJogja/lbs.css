@@ -188,12 +188,12 @@
    4. FILTER LOKASI DI SIDEBAR
    ────────────────────────────────────────────── */
 .lbs-filter {
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 .lbs-filter .filter-group__label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .lbs-sort.is-active {
@@ -207,7 +207,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 12px 0 6px;
+  margin: 7px 0 3px;
 }
 
 .lbs-radius__label {
@@ -242,7 +242,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 6px;
+  margin-top: 3px;
   font-size: 0.76rem;
   color: var(--text-2);
   cursor: pointer;
@@ -258,9 +258,9 @@
 }
 
 .lbs-hint {
-  margin-top: 8px;
+  margin-top: 5px;
   font-size: 0.71rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
@@ -597,16 +597,16 @@
    9. PRIVASI
    ────────────────────────────────────────────── */
 .sidebar__privacy {
-  padding: 14px 16px 18px;
+  padding: 10px 16px 12px;
   border-top: 1px solid var(--border);
   background: var(--surface-2);
 }
 
 .sidebar__privacy p {
-  font-size: 0.7rem;
-  line-height: 1.55;
+  font-size: 0.69rem;
+  line-height: 1.45;
   color: var(--text-muted);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .link-button {
@@ -648,6 +648,19 @@
    10. RESPONSIF
    ────────────────────────────────────────────── */
 @media (max-width: 768px) {
+  .sidebar__privacy {
+    padding: 12px 14px 16px;
+  }
+
+  .lbs-radius__row {
+    margin: 8px 0 4px;
+  }
+
+  .lbs-hint {
+    margin-top: 5px;
+    font-size: 0.68rem;
+  }
+
   .map-location-wrap {
     top: 12px;
     left: 12px;
