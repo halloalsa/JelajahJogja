@@ -1,7 +1,7 @@
 [
   {
     "id": "desa-wisata-kasongan",
-    "image": "images/desa-wisata-kasongan.jpg",
+    "image": "images/desa-wisata-kasongan.jpeg",
     "image_credit": null,
     "tagline": "Sentra gerabah dan keramik hias yang dikenal hingga mancanegara.",
     "name": "Desa Wisata Kasongan",
@@ -36,7 +36,7 @@
   },
   {
     "id": "desa-wisata-manding",
-    "image": "images/desa-wisata-manding.jpg",
+    "image": "images/desa-wisata-manding.jpeg",
     "image_credit": null,
     "tagline": "Sentra kerajinan kulit terbesar di Yogyakarta dengan banyak workshop.",
     "name": "Desa Wisata Manding",
@@ -70,7 +70,7 @@
   },
   {
     "id": "desa-wisata-krebet",
-    "image": "images/desa-wisata-krebet.jpg",
+    "image": "images/desa-wisata-krebet.jpeg",
     "image_credit": null,
     "tagline": "Sentra batik kayu dengan motif Jawa pada topeng, wayang, dan perabot.",
     "name": "Desa Wisata Krebet",
@@ -106,7 +106,7 @@
   },
   {
     "id": "desa-wisata-tembi",
-    "image": "images/desa-wisata-tembi.jpg",
+    "image": "images/desa-wisata-tembi.jpeg",
     "image_credit": null,
     "tagline": "Desa wisata budaya dengan museum rumah Jawa dan homestay autentik.",
     "name": "Desa Wisata Tembi",
@@ -141,7 +141,7 @@
   },
   {
     "id": "desa-wisata-kotagede",
-    "image": "images/desa-wisata-kotagede.jpg",
+    "image": "images/desa-wisata-kotagede.jpeg",
     "image_credit": null,
     "tagline": "Kawasan bersejarah dengan sentra kerajinan perak tertua di Yogyakarta.",
     "name": "Desa Wisata Kotagede",
@@ -177,7 +177,7 @@
   },
   {
     "id": "desa-wisata-kalibiru",
-    "image": "images/desa-wisata-kalibiru.jpg",
+    "image": "images/desa-wisata-kalibiru.jpeg",
     "image_credit": null,
     "tagline": "Wisata alam Perbukitan Menoreh dengan spot foto dan panorama waduk.",
     "name": "Desa Wisata Kalibiru",
@@ -210,7 +210,7 @@
   },
   {
     "id": "desa-wisata-nglanggeran",
-    "image": "images/desa-wisata-nglanggeran.jpg",
+    "image": "images/desa-wisata-nglanggeran.jpeg",
     "image_credit": null,
     "tagline": "Desa wisata Gunung Api Purba dengan cokelat kakao dan trekking.",
     "name": "Desa Wisata Nglanggeran",
@@ -247,7 +247,7 @@
   },
   {
     "id": "desa-wisata-bobung",
-    "image": "images/desa-wisata-bobung.jpg",
+    "image": "images/desa-wisata-bobung.jpeg",
     "image_credit": null,
     "tagline": "Sentra topeng dan wayang kayu dengan ukiran halus khas Gunungkidul.",
     "name": "Desa Wisata Bobung",
@@ -281,7 +281,7 @@
   },
   {
     "id": "desa-wisata-sade-sambirejo",
-    "image": "images/desa-wisata-sade-sambirejo.jpg",
+    "image": "images/desa-wisata-sambisari.jpg",
     "image_credit": null,
     "tagline": "Desa wisata dekat Prambanan dengan tebing Breksi dan candi tersembunyi.",
     "name": "Desa Wisata Sambirejo",
