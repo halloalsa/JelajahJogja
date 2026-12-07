@@ -41,9 +41,19 @@
   <header class="navbar" id="siteNavbar" role="banner">
     <a class="navbar__brand" href="#beranda" aria-label="JelajahJogja — kembali ke beranda">
       <div class="navbar__logo" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M14 2.5C9.03 2.5 5 6.53 5 11.5c0 6.6 9 14.5 9 14.5s9-7.9 9-14.5c0-4.97-4.03-9-9-9z" fill="#fff" />
-          <circle cx="14" cy="11.5" r="3.6" fill="#FACC15" />
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="jjPinHead"><circle cx="24" cy="17" r="10.5"/></clipPath>
+          </defs>
+          <path d="M5 40c5-4 9 1 14-2" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4.2"/>
+          <path d="M43 40c-5-4-9 1-14-2" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4.2"/>
+          <path d="M24 3C16.3 3 10 9.3 10 17c0 10 14 25.5 14 25.5S38 27 38 17C38 9.3 31.7 3 24 3z" fill="#fff"/>
+          <g clip-path="url(#jjPinHead)">
+            <rect x="13" y="6" width="22" height="22" fill="#E7F8F1"/>
+            <circle cx="29.5" cy="12.5" r="3.4" fill="#FACC15"/>
+            <path d="M12 28V22.5l7-8.5 4.5 5.5 3-3.5L36 22.5V28z" fill="#0B7A5C"/>
+            <path d="M12 28V24.5l5-3.5 4 3 5-4 4.5 3.5 5.5-2V28z" fill="#10B981"/>
+          </g>
         </svg>
       </div>
       <div class="navbar__title">
