@@ -759,8 +759,8 @@ svg {
 }
 
 /* Leaflet z-index fixes */
-.leaflet-pane {
-  z-index: auto;
+.leaflet-container {
+  isolation: isolate;
 }
 
 .leaflet-top,
