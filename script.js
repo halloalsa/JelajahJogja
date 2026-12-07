@@ -141,6 +141,12 @@ function createPopupContent(dest) {
 function renderMarkers(destinations) {
   if (!STATE.map) return;
 
+  // Simpan id popup yang sedang terbuka sebelum marker dihapus.
+  let openPopupId = null;
+  Object.entries(STATE.markers).forEach(([id, m]) => {
+    if (m.isPopupOpen()) openPopupId = id;
+  });
+
   // Hapus marker lama
   Object.values(STATE.markers).forEach((m) => m.remove());
   STATE.markers = {};
@@ -159,6 +165,7 @@ function renderMarkers(destinations) {
         minWidth: 220,
         closeButton: true,
         className: '',
+        closeOnClick: false,
       });
 
     marker.on('click', () => {
@@ -168,6 +175,11 @@ function renderMarkers(destinations) {
 
     STATE.markers[dest.id] = marker;
   });
+
+  // Buka kembali popup pada marker yang sama bila destinasinya masih ada.
+  if (openPopupId && STATE.markers[openPopupId]) {
+    STATE.markers[openPopupId].openPopup();
+  }
 }
 
 /**
