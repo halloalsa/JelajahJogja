@@ -162,7 +162,7 @@ function renderMarkers(destinations) {
       });
 
     marker.on('click', () => {
-      setActiveDestination(dest.id);
+      setActiveDestination(dest.id, { fromMarker: true });
       scrollCardIntoView(dest.id);
     });
 
@@ -177,7 +177,8 @@ function renderMarkers(destinations) {
  */
 function flyToLocation(lat, lng) {
   if (!STATE.map) return;
-  STATE.map.flyTo([lat, lng], CONFIG.flyZoom, { duration: 0.8, easeLinearity: 0.35 });
+  const zoom = Math.max(STATE.map.getZoom(), CONFIG.flyZoom);
+  STATE.map.flyTo([lat, lng], zoom, { duration: 0.8, easeLinearity: 0.35 });
 }
 
 /**
@@ -354,11 +355,14 @@ function updateStats(_destinations) {
   // Stats chip tidak ditampilkan; tidak ada operasi DOM.
 }
 
+let pendingPopupMoveEnd = null;
+
 /**
  * Menetapkan destinasi aktif: highlight card + marker, flyTo lokasi.
  * @param {string} id
+ * @param {{ fromMarker?: boolean }} [options]
  */
-function setActiveDestination(id) {
+function setActiveDestination(id, options = {}) {
   // Hapus active state sebelumnya
   const prevCard = document.getElementById(`card-${STATE.activeId}`);
   if (prevCard) prevCard.classList.remove('is-active');
@@ -377,13 +381,35 @@ function setActiveDestination(id) {
   if (STATE.markers[id]) {
     const el = STATE.markers[id].getElement();
     if (el) el.querySelector('.custom-marker')?.classList.add('is-highlighted');
-    STATE.markers[id].openPopup();
   }
 
+  // Klik marker: popup sudah dibuka Leaflet (autoPan), jangan fly/repopup.
+  if (options.fromMarker === true) return;
+
+  const marker = STATE.markers[id];
   const dest = STATE.allDestinations.find((d) => d.id === id);
-  if (dest && isValidCoordinate(dest.latitude, dest.longitude)) {
-    flyToLocation(dest.latitude, dest.longitude);
+  if (!marker || !dest || !isValidCoordinate(dest.latitude, dest.longitude)) return;
+
+  flyToLocation(dest.latitude, dest.longitude);
+
+  // Hapus listener moveend lama agar tidak menumpuk saat klik beruntun.
+  if (pendingPopupMoveEnd) {
+    STATE.map.off('moveend', pendingPopupMoveEnd);
+    pendingPopupMoveEnd = null;
   }
+
+  // Jika peta sudah di tujuan, moveend tidak terpicu; buka popup langsung.
+  if (STATE.map.getCenter().distanceTo(marker.getLatLng()) < 1) {
+    marker.openPopup();
+    return;
+  }
+
+  pendingPopupMoveEnd = () => {
+    STATE.map.off('moveend', pendingPopupMoveEnd);
+    pendingPopupMoveEnd = null;
+    marker.openPopup();
+  };
+  STATE.map.once('moveend', pendingPopupMoveEnd);
 }
 
 /**
